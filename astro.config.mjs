@@ -2,8 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
-  site: 'https://strix-engineering-studio.github.io',
-  base: '/strix-developer',
+  site: 'https://developer.strix.website',
   integrations: [
     starlight({
       title: 'Strix Developer Documentation',
@@ -27,7 +26,9 @@ export default defineConfig({
           { label: 'Testing strategy', slug: 'engineering/testing' },
         ]},
         { label: 'Operations', items: [
-          { label: 'CI/CD', slug: 'operations/ci-cd' },
+          { label: 'CI/CD', items: [
+            { label: 'CI/CD overview', slug: 'operations/ci-cd' },
+          ]},
           { label: 'Deployment', slug: 'operations/deployment' },
           { label: 'Troubleshooting', slug: 'operations/troubleshooting' },
         ]},
