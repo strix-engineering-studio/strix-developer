@@ -1,5 +1,6 @@
 ---
-interface Props { orientation?: 'horizontal' | 'vertical'; decorative?: boolean; }
-const { orientation = 'horizontal', decorative = true } = Astro.props;
+interface Props { axis?: 'horizontal' | 'vertical'; decorative?: boolean; }
+const { axis = 'horizontal', decorative = true } = Astro.props;
+const classes = ['ui-separator', `ui-separator--${axis}`].join(' ');
 ---
-<div class={['ui-separator', `ui-separator--${orientation}']} role={decorative ? undefined : 'separator'} aria-orientation={decorative ? undefined : orientation}></div>
+<div class={classes} role={decorative ? undefined : 'separator'} aria-orientation={decorative ? undefined : axis}></div>
