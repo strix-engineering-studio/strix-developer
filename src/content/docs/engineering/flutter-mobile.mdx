@@ -1,0 +1,98 @@
+---
+title: Flutter mobile engineering
+description: Architecture, state management, environment flavors, testing, and release practices for Flutter apps.
+---
+
+# Flutter mobile engineering
+
+Hugged's mobile application is a Flutter/Dart application using BLoC, dependency injection, Firebase services, and environment-specific flavors.
+
+## Architecture
+
+Use feature-oriented Clean Architecture where it improves testability and domain separation:
+
+```text
+lib/
+  core/
+    config/
+    error/
+    network/
+    services/
+    theme/
+    utils/
+    widgets/
+  features/
+    <feature>/
+      data/
+        datasources/
+        models/
+        repositories/
+      domain/
+        entities/
+        repositories/
+        usecases/
+      presentation/
+        bloc/ or cubit/
+        pages/
+        widgets/
+```
+
+Responsibilities:
+
+- **Presentation:** renders state and dispatches user intents. It must not query Firebase or make raw HTTP calls directly.
+- **Domain:** owns business entities, repository contracts, and use cases. Keep it framework-independent where practical.
+- **Data:** implements repository contracts and maps remote/local models to domain types.
+- **Core:** only truly cross-feature primitives and infrastructure.
+
+Do not add layers that merely forward calls without protecting a meaningful boundary.
+
+## State management
+
+- Use BLoC/Cubit consistently for feature state.
+- Model loading, loaded, empty, and failure states explicitly.
+- Keep events and state immutable; use Equatable or the project's chosen equality strategy.
+- Keep side effects in blocs/use-cases/repositories, not build methods.
+- Close streams/controllers and manage subscriptions through lifecycle-aware ownership.
+- Avoid large global blocs when feature-scoped state is sufficient.
+
+## Dependency injection and services
+
+Use the existing GetIt setup and registration pattern. Do not instantiate Firebase clients, Dio clients, or repositories ad hoc throughout the widget tree. Configure shared clients once, inject dependencies, and make dependencies replaceable in tests.
+
+## Environments and flavors
+
+Hugged documents `dev`, `staging`, and `production` environments with dedicated entrypoints/flavors and `APP_ENV` compile-time configuration. Always select both the intended flavor and entrypoint.
+
+Examples from the current README:
+
+```bash
+flutter run --flavor dev -t lib/main_dev.dart --dart-define=APP_ENV=dev
+flutter run --flavor staging -t lib/main_staging.dart --dart-define=APP_ENV=staging
+flutter run --flavor prod -t lib/main_prod.dart --dart-define=APP_ENV=prod
+```
+
+Builds must use the matching environment entrypoint. Never use a production Firebase configuration for routine local development.
+
+## Firebase and networking
+
+- Initialize Firebase once through the environment bootstrap.
+- Keep Firebase access behind data sources/repositories.
+- Handle authentication expiry, offline state, retries, and permission failures explicitly.
+- Configure Dio timeouts, interceptors, and safe error mapping centrally.
+- Do not retry non-idempotent operations automatically unless an idempotency contract exists.
+- Store sensitive local credentials in platform secure storage, not ordinary preferences.
+- Request permissions just in time and explain why the app needs them.
+
+## UI
+
+Build reusable widgets only for stable repeated patterns. Keep business-specific widgets inside their feature. Support loading/error/empty states, responsive text/layout, accessibility semantics, and platform back/navigation behavior.
+
+## Testing and release
+
+- Unit test domain rules and pure mapping logic.
+- Test BLoCs/Cubits for state transitions.
+- Mock repositories rather than Firebase/network SDKs in presentation tests.
+- Add integration tests for authentication, purchases, deep links, and other critical flows.
+- Run `flutter analyze` and `flutter test`; run the flavor-specific build before release.
+- Validate app IDs, signing, entitlements, Firebase files, version/build number, permissions, and store metadata for the release environment.
+- Keep signing keys and provisioning credentials out of Git and issue trackers.
