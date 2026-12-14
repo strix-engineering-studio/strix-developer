@@ -23,6 +23,12 @@ export default defineConfig({
         { label: 'Engineering', items: [
           { label: 'Architecture', slug: 'engineering/architecture' },
           { label: 'Code standards', slug: 'engineering/code-standards' },
+          { label: 'Repository standards', slug: 'engineering/repository-standards' },
+          { label: 'TypeScript web engineering', slug: 'engineering/typescript-web' },
+          { label: 'Backend services and APIs', slug: 'engineering/backend-services' },
+          { label: 'Flutter mobile engineering', slug: 'engineering/flutter-mobile' },
+          { label: 'AI systems and integrations', slug: 'engineering/ai-and-integrations' },
+          { label: 'Security and privacy', slug: 'engineering/security-and-privacy' },
           { label: 'Testing strategy', slug: 'engineering/testing' },
         ]},
         { label: 'Operations', items: [
@@ -30,6 +36,8 @@ export default defineConfig({
             { label: 'CI/CD overview', slug: 'operations/ci-cd' },
           ]},
           { label: 'Deployment', slug: 'operations/deployment' },
+          { label: 'Firebase and data operations', slug: 'operations/firebase-and-data-operations' },
+          { label: 'Documentation maintenance', slug: 'operations/documentation-maintenance' },
           { label: 'Troubleshooting', slug: 'operations/troubleshooting' },
         ]},
         { label: 'Products and platforms', autogenerate: { directory: 'products' }},
