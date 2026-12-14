@@ -1,0 +1,10 @@
+---
+interface Props {
+  id: string; name?: string;
+  type?: 'text' | 'email' | 'password' | 'search' | 'number' | 'tel' | 'url';
+  placeholder?: string; value?: string | number;
+  required?: boolean; disabled?: boolean; error?: boolean; autocomplete?: string; class?: string;
+}
+const { id, name, type = 'text', placeholder, value, required = false, disabled = false, error = false, autocomplete, class: className = '' } = Astro.props;
+---
+<input id={id} name={name} type={type} placeholder={placeholder} value={value} required={required} disabled={disabled} aria-invalid={error ? 'true' : undefined} autocomplete={autocomplete} class={['ui-input', className]} />
