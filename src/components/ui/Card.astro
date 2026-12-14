@@ -1,0 +1,6 @@
+---
+interface Props { class?: string; as?: 'article' | 'section' | 'div'; }
+const { class: className = '', as = 'article' } = Astro.props;
+const Tag = as;
+---
+<Tag class={['ui-card', className]}><slot /></Tag>
