@@ -1,0 +1,41 @@
+---
+title: UI implementation recipes
+description: Reusable recipes for forms, data pages, dashboards, and feedback.
+---
+
+# UI implementation recipes
+
+These examples establish repeatable patterns. Replace sample values with feature-owned data; never use hard-coded demonstration values in production dashboards.
+
+## Form
+
+```tsx
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+
+export function ProfileForm() {
+  return <form className="space-y-6">
+    <div className="space-y-2"><Label htmlFor="name">Name</Label><Input id="name" name="name" autoComplete="name" required /></div>
+    <div className="space-y-2"><Label htmlFor="bio">Bio</Label><Textarea id="bio" name="bio" /></div>
+    <div className="flex justify-end gap-2"><Button variant="outline" type="button">Cancel</Button><Button type="submit">Save changes</Button></div>
+  </form>;
+}
+```
+
+## Data page
+
+Compose a search/filter toolbar, table, pagination, and explicit loading/empty/error states. Use server-driven pagination for large datasets.
+
+## Dashboard
+
+Use Card for related metrics and Skeleton while loading. Metric values must come from the actual source of truth. When no data is available, show an explicit empty state rather than sample metrics.
+
+## Feedback states
+
+- Persistent failure: Alert with destructive variant.
+- Successful action: Sonner toast only after server confirmation.
+- Pending request: disable duplicate submission and show progress.
+- Empty collection: explain why it is empty and provide an appropriate next action.
+- Destructive action: Alert Dialog confirmation and server-side authorization.
