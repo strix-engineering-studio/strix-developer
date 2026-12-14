@@ -1,33 +1,48 @@
 ---
-title: 製品とプラットフォームの一覧
-description: Hugged、ImRabo、Strix Engineering Studio の技術リポジトリ。
+title: 製品とプラットフォーム
+description: 各リポジトリの README と設定ファイルが、実際のコマンドとバージョンの正式な情報源です。
+template: splash
+hero:
+  title: 製品とプラットフォーム.
+  tagline: 製品を支えるアーキテクチャとリポジトリを確認できます。
+  actions:
+    - text: ドキュメントに戻る
+      link: /ja/
+      icon: left-arrow
+      variant: minimal
 ---
 
-# 製品とプラットフォーム
-
-各リポジトリの README と設定ファイルが、実際のコマンドとバージョンの正式な情報源です。
+import { Card, CardGrid } from '@astrojs/starlight/components';
 
 ## Hugged
 
-- [Flutter アプリ](https://github.com/hugged-family/hugged-application)
-- [管理コンソール](https://github.com/hugged-family/hugged-console)
-- [Cloud Functions](https://github.com/hugged-family/hugged-cloud-functions)
-- [Firebase インフラ](https://github.com/hugged-family/firebase-infrastructure)
+<CardGrid>
+  <Card title="Flutter アプリ" icon="code">Flutter アプリ、BLoC、クリーンアーキテクチャ。 [リポジトリ →](https://github.com/hugged-family/hugged-application)</Card>
+  <Card title="管理コンソール" icon="code">管理用 Web アプリケーション。 [リポジトリ →](https://github.com/hugged-family/hugged-console)</Card>
+  <Card title="Cloud Functions" icon="code">Firebase Gen 2 関数とバックエンドサービス。 [リポジトリ →](https://github.com/hugged-family/hugged-cloud-functions)</Card>
+  <Card title="Firebase インフラ" icon="code">Firestore 設定、インデックス、ルール。 [リポジトリ →](https://github.com/hugged-family/firebase-infrastructure)</Card>
+</CardGrid>
 
 ## ImRabo
 
-- [バックエンド](https://github.com/imrabo/backend)
-- [デスクトップ](https://github.com/imrabo/desktop)
-- [Workspace](https://github.com/imrabo/workspace)
-- [Python CLI](https://github.com/imrabo/cli-py)
-- [コネクタカタログ](https://github.com/imrabo/connectors)
-- [サブエージェントカタログ](https://github.com/imrabo/sub-agents)
+<CardGrid>
+  <Card title="バックエンド" icon="code">FastAPI、Python、プラットフォームサービス。 [リポジトリ →](https://github.com/imrabo/backend)</Card>
+  <Card title="デスクトップ" icon="code">デスクトップアプリとローカル AI ランタイム。 [リポジトリ →](https://github.com/imrabo/desktop)</Card>
+  <Card title="Workspace" icon="code">Web ワークスペース。 [リポジトリ →](https://github.com/imrabo/workspace)</Card>
+  <Card title="Python CLI" icon="code">ローカルコマンドラインインターフェース。 [リポジトリ →](https://github.com/imrabo/cli-py)</Card>
+  <Card title="コネクタカタログ" icon="code">宣言型インテグレーションカタログ。 [リポジトリ →](https://github.com/imrabo/connectors)</Card>
+  <Card title="サブエージェントカタログ" icon="code">バージョン管理された専門エージェント。 [リポジトリ →](https://github.com/imrabo/sub-agents)</Card>
+</CardGrid>
 
-## Strix
+## Strix Engineering Studio
 
-- [ウェブサイト](https://github.com/strix-engineering-studio/strix-website)
-- [開発者ドキュメント](https://github.com/strix-engineering-studio/strix-developer)
-- [Magical Stones Web](https://github.com/strix-engineering-studio/magical-stones-web)
-- [Magical Stones Console](https://github.com/strix-engineering-studio/magical-stones-console)
-- [Magical Stones Backend](https://github.com/strix-engineering-studio/magical-stones-backend)
-- [Classes360](https://github.com/strix-engineering-studio/classes360)
+<CardGrid>
+  <Card title="ウェブサイト" icon="code">Strix の公式ウェブサイト。 [リポジトリ →](https://github.com/strix-engineering-studio/strix-website)</Card>
+  <Card title="開発者ドキュメント" icon="code">エンジニアリング標準とガイド。 [リポジトリ →](https://github.com/strix-engineering-studio/strix-developer)</Card>
+  <Card title="Magical Stones Web" icon="code">E コマース体験。 [リポジトリ →](https://github.com/strix-engineering-studio/magical-stones-web)</Card>
+  <Card title="Magical Stones Console" icon="code">カタログと運用の管理。 [リポジトリ →](https://github.com/strix-engineering-studio/magical-stones-console)</Card>
+  <Card title="Magical Stones Backend" icon="code">NestJS バックエンドサービス。 [リポジトリ →](https://github.com/strix-engineering-studio/magical-stones-backend)</Card>
+  <Card title="Classes360" icon="code">教育プラットフォーム。 [リポジトリ →](https://github.com/strix-engineering-studio/classes360)</Card>
+</CardGrid>
+
+各リポジトリの README と設定ファイルが、実際のコマンドとバージョンの正式な情報源です。
