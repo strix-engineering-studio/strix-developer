@@ -1,0 +1,21 @@
+{
+  "search.label": "Поиск документации",
+  "search.reset": "Очистить поиск",
+  "search.submit": "Отправить поиск",
+  "search.cancel": "Отмена",
+  "search.devWarning": "Поиск доступен только на опубликованном сайте.",
+  "tableOfContents.onThisPage": "На этой странице",
+  "expressiveCode.copyButtonCopied": "Скопировано",
+  "expressiveCode.copyButtonTooltip": "Копировать в буфер обмена",
+  "page.editLink": "Редактировать эту страницу",
+  "page.lastUpdated": "Последнее обновление",
+  "page.previousLink": "Назад",
+  "page.nextLink": "Далее",
+  "page.title": "Документация разработчика Strix",
+  "sidebar.start": "Начало работы",
+  "themeSelect.dark": "Тёмная",
+  "themeSelect.light": "Светлая",
+  "themeSelect.auto": "Автоматически",
+  "localeSelect.label": "Язык",
+  "skipLink.label": "Перейти к основному содержимому"
+}
