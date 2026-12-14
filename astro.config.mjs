@@ -5,28 +5,8 @@ export default defineConfig({
   site: 'https://developer.strix.website',
   integrations: [
     starlight({
-      title: {
-        en: 'Strix Developer Documentation',
-        es: 'Documentación para desarrolladores de Strix',
-        ja: 'Strix 開発者ドキュメント',
-        'pt-br': 'Documentação para desenvolvedores da Strix',
-        'zh-cn': 'Strix 开发者文档',
-        ru: 'Документация разработчика Strix',
-        fr: 'Documentation développeur Strix',
-        ko: 'Strix 개발자 문서',
-        de: 'Strix-Entwicklerdokumentation',
-      },
-      description: {
-        en: 'Technical documentation for Strix Engineering Studio.',
-        es: 'Documentación técnica de Strix Engineering Studio.',
-        ja: 'Strix Engineering Studio の技術ドキュメント。',
-        'pt-br': 'Documentação técnica da Strix Engineering Studio.',
-        'zh-cn': 'Strix Engineering Studio 技术文档。',
-        ru: 'Техническая документация Strix Engineering Studio.',
-        fr: 'Documentation technique de Strix Engineering Studio.',
-        ko: 'Strix Engineering Studio 기술 문서.',
-        de: 'Technische Dokumentation von Strix Engineering Studio.',
-      },
+      title: 'Strix Developer Documentation',
+      description: 'Technical documentation, engineering standards, and platform guides for Strix Engineering Studio.',
       defaultLocale: 'en',
       locales: {
         root: { label: 'English', lang: 'en' },
