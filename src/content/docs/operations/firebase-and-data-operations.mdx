@@ -1,0 +1,76 @@
+---
+title: Firebase and data operations
+description: Safe Firebase deployments, Firestore configuration, and migration execution.
+---
+
+# Firebase and data operations
+
+Firebase projects are environment-specific infrastructure. A command that succeeds against the wrong project is still an operational failure.
+
+## Pre-deployment checklist
+
+1. Confirm the repository, branch, commit SHA, and change scope.
+2. Run the required CI checks.
+3. Confirm the Firebase alias maps to the intended project ID.
+4. Inspect the exact resources selected for deployment.
+5. Review Firestore rules, indexes, and function changes separately.
+6. Confirm the deploy identity has only the permissions required.
+7. Obtain production approval where required.
+
+Run:
+
+```bash
+firebase projects:list
+firebase use
+```
+
+Use explicit `--project` arguments for sensitive deployments rather than relying on a mutable local active alias.
+
+## Deploy narrowly
+
+Deploy only the reviewed resource type where possible:
+
+```bash
+firebase deploy --only functions --project <alias>
+firebase deploy --only firestore:indexes --project <alias>
+firebase deploy --only firestore:rules --project <alias>
+```
+
+Do not use a broad `firebase deploy` when the change is limited to indexes or functions. Review rules as security code; a deny-all template may block all application access and must never be promoted accidentally.
+
+## Firestore indexes and rules
+
+- Keep index definitions in version control.
+- Review query/index compatibility and expected index build time.
+- Check index status in the target project after deployment.
+- Test rules with emulator-based positive and negative cases.
+- Prefer least-privilege rules tied to authenticated identity, role, ownership, and document path.
+- Do not add a broad allow rule to resolve a single failing query.
+
+## Migration protocol
+
+A migration should support the following lifecycle where applicable:
+
+```text
+plan -> dry-run -> review -> apply -> verify
+                         |
+                         +-> rollback-plan (recovery preparation)
+```
+
+Before apply, capture the output and verify:
+
+- Project ID and environment.
+- Migration IDs and order.
+- Read/write counts and affected collections.
+- Whether the operation is create-only, backfill, update, or delete.
+- Idempotency and checkpoint behavior.
+- Expected duration, throttling, and partial-failure behavior.
+- Backup/export and recovery plan for destructive changes.
+
+Never apply against production until the dry-run is reviewed and the production target is independently confirmed. Do not run two migration processes concurrently against the same target unless the runner provides locking. After apply, run verification and compare actual counts/invariants with the plan.
+
+For Node ESM migration tooling, keep the TypeScript execution mode, package `type`, tsconfig module/moduleResolution, and runner output format compatible. A top-level-await error under CommonJS output is a module configuration mismatch; fix the toolchain configuration instead of hiding the error by changing migration semantics.
+
+## Rollback
+
+Prefer forward-fix for additive data changes. Where rollback is supported, verify it against a copy or emulator first. Never assume a schema/data migration can be safely reversed after new application writes have occurred.
