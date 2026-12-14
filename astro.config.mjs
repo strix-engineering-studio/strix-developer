@@ -7,13 +7,18 @@ export default defineConfig({
     starlight({
       title: 'Strix Developer Documentation',
       description: 'Technical documentation for Strix Engineering Studio.',
-      social: [
-        {
-          icon: 'github',
-          label: 'GitHub',
-          href: 'https://github.com/strix-engineering-studio/strix-developer',
-        },
-      ],
+      defaultLocale: 'en',
+      locales: {
+        root: { label: 'English', lang: 'en' },
+        es: { label: 'Español', lang: 'es' },
+        ja: { label: '日本語', lang: 'ja' },
+        'pt-br': { label: 'Português do Brasil', lang: 'pt-BR' },
+        'zh-cn': { label: '简体中文', lang: 'zh-CN' },
+        ru: { label: 'Русский', lang: 'ru' },
+        fr: { label: 'Français', lang: 'fr' },
+        ko: { label: '한국어', lang: 'ko' },
+        de: { label: 'Deutsch', lang: 'de' },
+      },
       sidebar: [
         { label: 'Start here', items: [
           { label: 'Welcome', slug: 'index' },
