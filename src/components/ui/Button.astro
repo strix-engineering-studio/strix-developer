@@ -8,13 +8,14 @@ interface Props {
   class?: string;
 }
 const { href, variant = 'default', size = 'default', type = 'button', disabled = false, class: className = '' } = Astro.props;
+const classes = ['ui-button', `ui-button--${variant}`, `ui-button--${size}`, className].filter(Boolean).join(' ');
 ---
 {href ? (
-  <a class={['ui-button', `ui-button--${variant}`, `ui-button--${size}`, className]} href={href} aria-disabled={disabled ? 'true' : undefined} tabindex={disabled ? -1 : undefined}>
+  <a class={classes} href={href} aria-disabled={disabled ? 'true' : undefined} tabindex={disabled ? -1 : undefined}>
     <slot />
   </a>
 ) : (
-  <button class={['ui-button', `ui-button--${variant}`, `ui-button--${size}`, className]} type={type} disabled={disabled}>
+  <button class={classes} type={type} disabled={disabled}>
     <slot />
   </button>
 )}
