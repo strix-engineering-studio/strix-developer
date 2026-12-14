@@ -1,33 +1,48 @@
 ---
-title: Индекс продуктов и платформ
-description: Технические репозитории Hugged, ImRabo и Strix Engineering Studio.
+title: Продукты и платформы
+description: README и конфигурация каждого репозитория являются основным источником сведений о командах и версиях.
+template: splash
+hero:
+  title: Продукты и платформы.
+  tagline: Изучите архитектуру и репозитории, на которых основаны наши продукты.
+  actions:
+    - text: Вернуться к документации
+      link: /ru/
+      icon: left-arrow
+      variant: minimal
 ---
 
-# Продукты и платформы
-
-README и конфигурация каждого репозитория являются основным источником сведений о командах и версиях.
+import { Card, CardGrid } from '@astrojs/starlight/components';
 
 ## Hugged
 
-- [Приложение Flutter](https://github.com/hugged-family/hugged-application)
-- [Панель администратора](https://github.com/hugged-family/hugged-console)
-- [Cloud Functions](https://github.com/hugged-family/hugged-cloud-functions)
-- [Инфраструктура Firebase](https://github.com/hugged-family/firebase-infrastructure)
+<CardGrid>
+  <Card title="Приложение Flutter" icon="code">Мобильное приложение, BLoC и чистая архитектура. [Репозиторий →](https://github.com/hugged-family/hugged-application)</Card>
+  <Card title="Панель администратора" icon="code">Веб-приложение для администрирования. [Репозиторий →](https://github.com/hugged-family/hugged-console)</Card>
+  <Card title="Cloud Functions" icon="code">Функции Firebase Gen 2 и backend-сервисы. [Репозиторий →](https://github.com/hugged-family/hugged-cloud-functions)</Card>
+  <Card title="Инфраструктура Firebase" icon="code">Настройки, индексы и правила Firestore. [Репозиторий →](https://github.com/hugged-family/firebase-infrastructure)</Card>
+</CardGrid>
 
 ## ImRabo
 
-- [Backend](https://github.com/imrabo/backend)
-- [Desktop](https://github.com/imrabo/desktop)
-- [Workspace](https://github.com/imrabo/workspace)
-- [Python CLI](https://github.com/imrabo/cli-py)
-- [Каталог коннекторов](https://github.com/imrabo/connectors)
-- [Каталог субагентов](https://github.com/imrabo/sub-agents)
+<CardGrid>
+  <Card title="Backend" icon="code">FastAPI, Python и сервисы платформы. [Репозиторий →](https://github.com/imrabo/backend)</Card>
+  <Card title="Desktop" icon="code">Настольное приложение и локальная среда ИИ. [Репозиторий →](https://github.com/imrabo/desktop)</Card>
+  <Card title="Workspace" icon="code">Веб-рабочее пространство. [Репозиторий →](https://github.com/imrabo/workspace)</Card>
+  <Card title="Python CLI" icon="code">Локальный интерфейс командной строки. [Репозиторий →](https://github.com/imrabo/cli-py)</Card>
+  <Card title="Каталог коннекторов" icon="code">Декларативный каталог интеграций. [Репозиторий →](https://github.com/imrabo/connectors)</Card>
+  <Card title="Каталог субагентов" icon="code">Версионируемые специализированные агенты. [Репозиторий →](https://github.com/imrabo/sub-agents)</Card>
+</CardGrid>
 
-## Strix
+## Strix Engineering Studio
 
-- [Сайт](https://github.com/strix-engineering-studio/strix-website)
-- [Документация разработчика](https://github.com/strix-engineering-studio/strix-developer)
-- [Magical Stones Web](https://github.com/strix-engineering-studio/magical-stones-web)
-- [Magical Stones Console](https://github.com/strix-engineering-studio/magical-stones-console)
-- [Magical Stones Backend](https://github.com/strix-engineering-studio/magical-stones-backend)
-- [Classes360](https://github.com/strix-engineering-studio/classes360)
+<CardGrid>
+  <Card title="Сайт Strix" icon="code">Официальный сайт Strix. [Репозиторий →](https://github.com/strix-engineering-studio/strix-website)</Card>
+  <Card title="Документация разработчика" icon="code">Инженерные стандарты и руководства. [Репозиторий →](https://github.com/strix-engineering-studio/strix-developer)</Card>
+  <Card title="Magical Stones Web" icon="code">Интернет-магазин. [Репозиторий →](https://github.com/strix-engineering-studio/magical-stones-web)</Card>
+  <Card title="Magical Stones Console" icon="code">Управление каталогом и операциями. [Репозиторий →](https://github.com/strix-engineering-studio/magical-stones-console)</Card>
+  <Card title="Magical Stones Backend" icon="code">Backend-сервисы NestJS. [Репозиторий →](https://github.com/strix-engineering-studio/magical-stones-backend)</Card>
+  <Card title="Classes360" icon="code">Образовательная платформа. [Репозиторий →](https://github.com/strix-engineering-studio/classes360)</Card>
+</CardGrid>
+
+README и конфигурация каждого репозитория являются основным источником сведений о командах и версиях.
