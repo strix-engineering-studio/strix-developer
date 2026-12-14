@@ -1,8 +1,9 @@
 ---
 interface Props { tone?: 'info' | 'success' | 'warning' | 'danger' | 'neutral'; title?: string; class?: string; }
 const { tone = 'info', title, class: className = '' } = Astro.props;
+const classes = ['ui-callout', `ui-callout--${tone}`, className].filter(Boolean).join(' ');
 ---
-<aside class={['ui-callout', `ui-callout--${tone}`, className]}>
+<aside class={classes}>
   {title && <p class="ui-callout__title">{title}</p>}
   <div><slot /></div>
 </aside>
