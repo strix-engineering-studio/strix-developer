@@ -1,0 +1,64 @@
+---
+title: Security and privacy
+description: Secure defaults for credentials, user data, APIs, infrastructure, and AI integrations.
+---
+
+# Security and privacy
+
+Security controls apply to every repository and deployment environment. A frontend validation rule is not a security boundary; enforce authorization and validation on the trusted server or execution layer.
+
+## Secrets and configuration
+
+- Never commit API keys, service-account JSON, private keys, passwords, signing certificates, webhook secrets, database URLs, or production exports.
+- Commit `.env.example` with variable names and safe placeholders only.
+- Keep server secrets in the deployment platform's secret store or cloud secret manager.
+- Browser-exposed environment variables (such as `NEXT_PUBLIC_*` and `VITE_*`) are public. Never put secrets in them.
+- Rotate credentials that have been committed or exposed; removing them from the latest commit is not enough.
+- Use least-privilege service identities and short-lived OIDC/workload identity federation for CI where supported.
+
+## Authentication and authorization
+
+- Authenticate at every protected entrypoint, including HTTP functions, webhooks, background jobs, and MCP tools where identity is required.
+- Authorize the specific action and resource on the server. Hiding a UI action is not authorization.
+- Deny by default and grant only required roles/scopes.
+- Validate ownership and tenant/workspace boundaries on every read and mutation.
+- Keep authentication and authorization separate from business logic so policy can be tested.
+- Never trust roles, prices, payment state, user IDs, or workspace IDs supplied by an untrusted client.
+
+## Input and output handling
+
+- Validate schemas, types, sizes, enum values, and allowed URL schemes at system boundaries.
+- Apply output encoding and avoid unsafe HTML rendering.
+- Use parameterized database operations.
+- Configure CORS narrowly to known origins; CORS is not authentication.
+- Apply timeouts, request-size limits, rate limiting, and abuse controls to public endpoints.
+- Redact sensitive fields in logs, traces, error reports, screenshots, and issue attachments.
+
+## User privacy
+
+Collect only data required for the feature. Define retention and deletion behavior. Do not use real customer data in tests or examples. Review analytics and crash-reporting payloads for unnecessary personal information.
+
+## AI, tools, connectors, and manifests
+
+ImRabo's connector and sub-agent catalogs are declarative inputs, not executable plugins. Preserve this model:
+
+- Treat remote registries and manifests as untrusted data.
+- Validate manifest schema, identity, version, size, path, endpoint, and supported execution type.
+- Do not evaluate manifest text, execute downloaded scripts, dynamically import remote code, or run arbitrary shell commands from catalog data.
+- Restrict an agent to explicitly declared and installed capabilities.
+- Ask for explicit user consent before side-effecting actions.
+- Collect credentials through the app's secure credential flow; never store them in public manifests or URLs.
+- Enforce allow-listed protocols, hosts, HTTP methods, and paths. Set timeouts and response-size limits.
+- Clearly distinguish read-only actions from actions that create, update, publish, or delete external state.
+
+## Firebase and cloud
+
+- Separate development, staging, and production projects and credentials.
+- Review Firestore rules and indexes as code. Never treat an unreviewed template as production policy.
+- Use Secret Manager/Functions parameters for sensitive configuration.
+- Avoid broad service-account roles. Grant the narrow permissions required by each workload.
+- Verify the selected cloud project before applying migrations or deployment commands.
+
+## Incident response
+
+For suspected exposure or compromise: stop further disclosure, revoke/rotate the affected credential, identify affected systems and time window, review audit logs, restore least-privilege access, and record corrective actions. Do not paste the exposed value into a ticket or documentation.
