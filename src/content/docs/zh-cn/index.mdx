@@ -1,28 +1,43 @@
 ---
 title: Strix 开发者文档
-description: Strix Engineering Studio 的工程、开发和运维指南。
+description: Strix 系统的工程指南与开发规范。
+template: splash
+hero:
+  title: 清晰构建，可靠交付。
+  tagline: 面向我们设计、集成和运营的软件系统的工程文档。
+  actions:
+    - text: 浏览文档
+      link: /zh-cn/getting-started/onboarding/
+      icon: right-arrow
+      variant: primary
+    - text: 浏览代码仓库
+      link: /zh-cn/products/
+      variant: minimal
 ---
 
-# Strix 开发者文档
+import { Card, CardGrid } from '@astrojs/starlight/components';
 
-用于设计、构建、集成、测试和维护 Strix Engineering Studio 系统的共享技术参考。
+## 全部文档
 
-## 浏览文档
+<CardGrid>
+  <Card title="快速入门" icon="rocket">开发者入职、本地环境配置和开发流程。[开始使用 →](/zh-cn/getting-started/onboarding/)</Card>
+  <Card title="工程实践" icon="setting">架构、TypeScript、后端、Flutter、AI 和安全规范。[查看指南 →](/zh-cn/engineering/architecture/)</Card>
+  <Card title="测试与质量" icon="check-circle">单元测试、集成测试、契约测试和端到端测试。[测试策略 →](/zh-cn/engineering/testing/)</Card>
+  <Card title="构建与发布" icon="workflow">CI/CD、分支管理、部署和发布验证。[CI/CD 指南 →](/zh-cn/operations/ci-cd/)</Card>
+  <Card title="数据与基础设施" icon="database">Firebase、Firestore、迁移、验证和恢复。[数据运维 →](/zh-cn/operations/firebase-and-data-operations/)</Card>
+  <Card title="AI 系统" icon="brain">模型提供商、MCP、连接器和安全的工具执行。[AI 工程 →](/zh-cn/engineering/ai-and-integrations/)</Card>
+  <Card title="产品与平台" icon="apps">Hugged、ImRabo 和 Strix 技术参考。[浏览仓库 →](/zh-cn/products/)</Card>
+  <Card title="故障排查" icon="alert-circle">问题诊断、事件处理和运行恢复。[打开指南 →](/zh-cn/operations/troubleshooting/)</Card>
+</CardGrid>
 
-- **入门:** 开发者 onboarding 和本地开发环境。
-- **工程:** 架构、仓库规范、TypeScript、后端、Flutter、AI、安全和测试。
-- **运维:** CI/CD、Firebase、数据迁移、部署和故障排查。
-- **产品与平台:** Hugged、ImRabo 和 Strix 技术参考。
+## 产品系列
 
-## 工程原则
+<CardGrid>
+  <Card title="Hugged" icon="device-mobile">Flutter、BLoC、Firebase、Cloud Functions 和支付流程。[仓库 →](/zh-cn/products/)</Card>
+  <Card title="ImRabo" icon="brain">AI 服务、桌面和 Web 应用、CLI、SDK 与连接器。[仓库 →](/zh-cn/products/)</Card>
+  <Card title="Strix Engineering Studio" icon="code">Web 产品、NestJS 服务和工程规范。[仓库 →](/zh-cn/products/)</Card>
+</CardGrid>
 
-1. 优先保证正确性并明确接口契约。
-2. 分离领域、展示、持久化和基础设施职责。
-3. 默认采用安全设计和最小权限。
-4. 优先测试高风险业务流程。
-5. 通过 CI 和代码评审实现可重复交付。
-6. 为生产变更记录验证与恢复步骤。
+## 工程协作约定
 
-查看[产品与平台索引](/zh-cn/products/)。
-
-> 部分技术文章目前仅提供英文版本。选择语言并不代表尚未翻译的文章已经完成本地化。
+先阅读共享工程规范，再检查负责该项目的仓库 README、清单和工作流。具体版本及命令以项目当前配置为准。
