@@ -1,0 +1,59 @@
+---
+title: AI systems and integrations
+description: Engineering standards for model providers, MCP tools, connector catalogs, and specialist agents.
+---
+
+# AI systems and integrations
+
+AI integrations introduce external data, probabilistic outputs, tool side effects, provider-specific failures, and new privacy boundaries. Treat model output and external manifests as untrusted.
+
+## Model provider abstraction
+
+- Isolate provider-specific request/response behavior behind a provider adapter.
+- Normalize model identifiers, usage, finish reasons, errors, and streaming events.
+- Set explicit timeouts, retry policies, token/output limits, and cancellation behavior.
+- Do not retry a non-idempotent tool action because a model request timed out; determine whether the action already executed.
+- Keep provider API keys in secure storage or server-side secret management.
+- Redact prompts and outputs before logging when they may contain customer data or credentials.
+- Track provider errors, latency, token/compute usage, and fallback behavior without collecting unnecessary content.
+
+## Tool execution
+
+Treat tool calls as untrusted requests from a model:
+
+1. Validate tool name and argument schema.
+2. Confirm the tool is installed and enabled.
+3. Enforce user, workspace, and action permissions.
+4. Show/obtain consent for side effects when required.
+5. Apply timeouts and output-size limits.
+6. Record a safe audit event.
+7. Return structured errors without leaking secrets or internal stack traces.
+
+Separate read-only tools from write tools. Use narrowly scoped credentials and restrict filesystem, network, and shell capabilities.
+
+## MCP and APIs
+
+- Document transport (for example Streamable HTTP or stdio), server identity, supported protocol versions, authentication, and tool schemas.
+- Validate server endpoints and TLS. Reject unsafe schemes and unexpected hosts.
+- Make connection lifecycle, reconnect, timeout, and cancellation behavior explicit.
+- Never assume a tool server is trustworthy because it uses MCP.
+- Require per-tool authorization; a server-wide connection does not imply permission for every action.
+
+## Declarative catalogs
+
+ImRabo's connector catalog defines `mcp`, `api`, and `builtin` execution types and supports defined authentication modes. Its sub-agent catalog defines versioned agent manifests, dependencies, configuration, execution limits, and permissions.
+
+Preserve these invariants:
+
+- The registry index points to versioned, repository-relative manifests.
+- Schema validation is strict; reject unknown or unsupported fields where the schema requires it.
+- Manifests are data only. Never execute scripts, dynamic imports, shell commands, or arbitrary expressions from a downloaded manifest.
+- Validate stable ID, version, declared capabilities, compatibility, dependencies, and manifest size before installation.
+- Credentials are never part of the public manifest.
+- Required dependencies must be present and enabled at execution time.
+- Re-check permissions and connector availability during execution, not only at install time.
+- Consent must be explicit for actions that mutate external systems.
+
+## Testing AI behavior
+
+Test deterministic boundaries: schema validation, tool permission checks, provider adapters, retry/idempotency, cancellation, output parsing, budget limits, and fallback logic. Use recorded/synthetic fixtures. For model-quality evaluation, version the dataset and rubric, track regressions, and label nondeterministic tests appropriately; do not make a flaky live-provider test the sole CI release gate.
