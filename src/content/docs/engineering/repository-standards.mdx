@@ -1,0 +1,133 @@
+---
+title: Repository standards
+description: Repository layout, ownership, branch, commit, and pull request practices across Strix systems.
+---
+
+# Repository standards
+
+This guide defines the default engineering contract for Strix-managed repositories. A project may use a different framework or toolchain, but it must document that choice in its own README and preserve the quality, security, and review principles below.
+
+## Repository README is the source of truth
+
+Every active repository must have a maintained README that states:
+
+- What the project does and what it does not own.
+- Runtime and toolchain versions, including the package manager and version.
+- Prerequisites and exact local setup commands.
+- Required environment variable names and safe example values (never real secrets).
+- Development, lint, format, type-check, test, build, and start commands that actually exist.
+- Architecture and major directory responsibilities.
+- External services and local emulators/mocks.
+- Deployment environments, branch mapping, migration requirements, verification, and rollback.
+- How to report issues and where to find related documentation.
+
+Remove framework starter copy and commands that do not exist. Validate all examples on a clean checkout before merging.
+
+## Repository structure
+
+Prefer feature-oriented boundaries for application code. Keep domain behavior, transport/UI, persistence, and infrastructure concerns distinct. Do not force a single folder convention across Flutter, Python, browser extensions, and web applications.
+
+For feature-based TypeScript frontends, the preferred feature boundary is:
+
+```text
+src/
+  app/ or routes/
+  features/
+    <feature>/
+      pages/       # route/page composition
+      components/  # feature-specific UI
+      schemas/     # runtime validation (e.g. Zod)
+      types/       # feature contracts
+      hooks/       # feature-specific hooks
+      services/    # API and integration calls
+      index.ts     # intentional public exports
+  components/      # genuinely shared UI
+  lib/             # shared infrastructure/helpers
+  types/           # shared contracts only
+```
+
+Do not create empty layers or duplicate shared components. Promote code to shared scope only after a real second use case exists. Keep feature internals private; export a deliberate public API from the feature entry point.
+
+For backend services, group by domain/module and keep controllers/handlers thin. Put business rules in services/use-cases, persistence behind repositories/adapters where useful, and schemas/contracts at boundaries. Avoid generic abstractions with only one trivial caller.
+
+## Branching and promotion
+
+The common environment branch model is:
+
+| Branch | Purpose | Deployment |
+| --- | --- | --- |
+| `develop` | Active integration and developer validation | Development |
+| `staging` | Release candidate and acceptance validation | Staging |
+| `main` | Approved production state | Production |
+
+This is a default, not an assumption. Repositories that publish only from `main` (for example a static site or public catalog) must state their simpler branch flow explicitly.
+
+Rules:
+
+1. Work in a focused branch; do not develop directly on protected environment branches.
+2. Open a pull request into the next promotion branch. Include context, scope, test evidence, screenshots/API examples where useful, migration notes, and deployment impact.
+3. Promote only tested commits. Do not use staging as a place to merge unrelated changes.
+4. For a staging conflict, reconcile from the designated source branch and review the diff. Never force-push or overwrite production history as a routine fix.
+5. Production changes require explicit review and a verified release candidate. Keep rollback instructions available.
+6. Keep long-lived branches synchronized through reviewed pull requests, not ad-hoc cherry-picks without traceability.
+
+## Commit messages
+
+Use Conventional Commits where the repository has Commitizen/commitlint configured:
+
+```text
+<type>(<scope>): <imperative summary>
+```
+
+Examples:
+
+- `feat(auth): add email verification flow`
+- `fix(checkout): verify captured payment before fulfilment`
+- `refactor(catalog): isolate product mapping`
+- `test(webhooks): cover duplicate delivery`
+- `docs(api): document pagination contract`
+- `chore(ci): pin Node toolchain`
+
+Use `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, or `revert`. Keep the subject specific and concise. Do not claim a breaking change unless the public contract actually changes; document it with `!` and a migration note.
+
+## Pull request standard
+
+A pull request must answer:
+
+1. Why is the change required?
+2. What changes, and what is intentionally out of scope?
+3. Which user-visible/API/data behavior changes?
+4. What validation was run and what passed?
+5. Does it require configuration, secrets, indexes, rules, schema, or data migration?
+6. How can it be verified after deployment and rolled back?
+
+Keep PRs reviewable. Split unrelated refactors from behavior changes. Add tests at the boundary where regressions would occur. Update README, API docs, changelog, and architecture records when the contract changes.
+
+## Dependency and lockfile policy
+
+- Commit the lockfile for applications and deployable services.
+- Use the package manager already declared by `packageManager` or project documentation.
+- Install in CI using the lockfile-enforcing command (`pnpm install --frozen-lockfile`, `npm ci`, or the Python lockfile equivalent).
+- Do not mix npm, pnpm, yarn, or bun lockfiles in one Node project without a documented migration.
+- Pin runtimes to a tested supported range. A runtime upgrade is a planned change: update CI, local setup, containers, and deployment runtimes together.
+- Review major dependency upgrades for breaking changes and security advisories. Avoid blindly applying broad automated updates.
+- Use workspace/package boundaries only where code is truly shared and versioned.
+
+## Quality gate
+
+Before review, run the commands exposed by that repository. The normal TypeScript web/service baseline is:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm format:check
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
+Do not copy these commands to a project that has different scripts. Use its documented equivalents. A missing check is a gap to record and prioritize, not a reason to fabricate a successful status.
+
+## Generated files and source of truth
+
+Do not hand-edit generated output unless the generation workflow explicitly requires it. Keep schemas, API contracts, migration definitions, and generated clients aligned. When multiple repositories consume the same interface, document the owner and compatibility process; update all consumers in a coordinated change or through a backward-compatible rollout.
