@@ -1,0 +1,8 @@
+---
+interface Props { language?: string; title?: string; }
+const { language = 'text', title } = Astro.props;
+---
+<div class="ui-code-block">
+  {title && <div class="ui-code-block__header"><span>{title}</span><span>{language}</span></div>}
+  <pre><code class={`language-${language}`}><slot /></code></pre>
+</div>
