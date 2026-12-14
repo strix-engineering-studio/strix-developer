@@ -1,28 +1,43 @@
 ---
 title: Документация разработчика Strix
-description: Руководство по инженерии, разработке и эксплуатации Strix Engineering Studio.
+description: Инженерные руководства и стандарты систем Strix.
+template: splash
+hero:
+  title: Создавайте с ясностью.
+  tagline: Инженерная документация для систем, которые мы разрабатываем, интегрируем и сопровождаем.
+  actions:
+    - text: Открыть документацию
+      link: /ru/getting-started/onboarding/
+      icon: right-arrow
+      variant: primary
+    - text: Репозитории
+      link: /ru/products/
+      variant: minimal
 ---
 
-# Документация разработчика Strix
+import { Card, CardGrid } from '@astrojs/starlight/components';
 
-Общая техническая база для проектирования, разработки, интеграции, тестирования и сопровождения систем Strix Engineering Studio.
+## Вся документация
 
-## Разделы документации
+<CardGrid>
+  <Card title="Начало работы" icon="rocket">Адаптация разработчиков, локальная настройка и рабочий процесс. [Начать →](/ru/getting-started/onboarding/)</Card>
+  <Card title="Инженерия" icon="setting">Архитектура, TypeScript, backend, Flutter, ИИ и безопасность. [Руководства →](/ru/engineering/architecture/)</Card>
+  <Card title="Тестирование и качество" icon="check-circle">Модульные, интеграционные, контрактные и E2E-тесты. [Стратегия тестирования →](/ru/engineering/testing/)</Card>
+  <Card title="Сборка и выпуск" icon="workflow">CI/CD, ветки, развертывание и проверка релизов. [CI/CD →](/ru/operations/ci-cd/)</Card>
+  <Card title="Данные и инфраструктура" icon="database">Firebase, Firestore, миграции, проверка и восстановление. [Операции с данными →](/ru/operations/firebase-and-data-operations/)</Card>
+  <Card title="Системы ИИ" icon="brain">Провайдеры моделей, MCP, коннекторы и безопасное выполнение инструментов. [Инженерия ИИ →](/ru/engineering/ai-and-integrations/)</Card>
+  <Card title="Продукты и платформы" icon="apps">Технические материалы Hugged, ImRabo и Strix. [Репозитории →](/ru/products/)</Card>
+  <Card title="Устранение неполадок" icon="alert-circle">Диагностика, инциденты и восстановление сервисов. [Руководство →](/ru/operations/troubleshooting/)</Card>
+</CardGrid>
 
-- **Начало работы:** адаптация разработчиков и локальная настройка.
-- **Инженерия:** архитектура, стандарты репозиториев, TypeScript, backend, Flutter, ИИ, безопасность и тестирование.
-- **Эксплуатация:** CI/CD, Firebase, миграции, развертывание и устранение неполадок.
-- **Продукты и платформы:** технические материалы Hugged, ImRabo и Strix.
+## Семейства продуктов
 
-## Инженерные принципы
+<CardGrid>
+  <Card title="Hugged" icon="device-mobile">Flutter, BLoC, Firebase, Cloud Functions и платежи. [Репозитории →](/ru/products/)</Card>
+  <Card title="ImRabo" icon="brain">ИИ-сервисы, desktop и web, CLI, SDK и коннекторы. [Репозитории →](/ru/products/)</Card>
+  <Card title="Strix Engineering Studio" icon="code">Веб-продукты, сервисы NestJS и инженерные стандарты. [Репозитории →](/ru/products/)</Card>
+</CardGrid>
 
-1. Приоритет корректности и явных контрактов.
-2. Разделение доменной логики, интерфейса, хранения данных и инфраструктуры.
-3. Безопасность по умолчанию и минимальные привилегии.
-4. Приоритетное тестирование наиболее рискованных сценариев.
-5. Воспроизводимые поставки через CI и ревью.
-6. Документирование проверки и восстановления после изменений в production.
+## Инженерное соглашение
 
-Откройте [индекс продуктов и платформ](/ru/products/).
-
-> Некоторые технические статьи пока доступны только на английском. Выбор языка не означает, что непереведённые статьи уже локализованы.
+Сначала изучите общие стандарты, затем README, манифесты и workflows соответствующего репозитория. Текущая конфигурация проекта определяет точные версии и команды.
