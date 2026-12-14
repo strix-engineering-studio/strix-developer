@@ -72,3 +72,14 @@ Pull requests run validation. Pushes to `main` trigger the GitHub Pages deployme
 - Prefer links to canonical project READMEs and runbooks rather than duplicating them.
 - Mark recommendations separately from verified implementation facts.
 - Never commit secrets, customer-confidential details, private production data, or access tokens.
+
+
+## UI component system
+
+React-based Strix applications should use [shadcn/ui](https://ui.shadcn.com/) as the default source-owned component system. Use shared primitives and design tokens for buttons, forms, cards, dialogs, tables, navigation, feedback, and responsive layouts.
+
+This repository is an Astro + Starlight documentation site, so its documentation-only component layer is implemented with Astro-native components under `src/components/ui/`. It includes Button, Badge, Card, Alert, Callout, Separator, Input, Field, Skeleton, CodeBlock, DocsTable, and ComponentShowcase. Shared semantic styles live in `src/styles/ui.css`.
+
+Read the [UI component and design system guide](https://developer.strix.website/engineering/ui-components/), [component catalog](https://developer.strix.website/engineering/component-catalog/), [layout patterns](https://developer.strix.website/engineering/layout-patterns/), and [UI recipes](https://developer.strix.website/engineering/ui-recipes/).
+
+Do not copy the Astro components into React products. Install and use official shadcn/ui components in the owning React repository; keep shared layout compositions in that repository's `components/layout/` directory.
