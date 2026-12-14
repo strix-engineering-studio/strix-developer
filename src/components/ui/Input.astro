@@ -6,5 +6,6 @@ interface Props {
   required?: boolean; disabled?: boolean; error?: boolean; autocomplete?: string; class?: string;
 }
 const { id, name, type = 'text', placeholder, value, required = false, disabled = false, error = false, autocomplete, class: className = '' } = Astro.props;
+const classes = ['ui-input', className].filter(Boolean).join(' ');
 ---
-<input id={id} name={name} type={type} placeholder={placeholder} value={value} required={required} disabled={disabled} aria-invalid={error ? 'true' : undefined} autocomplete={autocomplete} class={['ui-input', className]} />
+<input id={id} name={name} type={type} placeholder={placeholder} value={value} required={required} disabled={disabled} aria-invalid={error ? 'true' : undefined} autocomplete={autocomplete} class={classes} />
