@@ -1,0 +1,41 @@
+---
+title: Documentation maintenance
+description: How to keep technical documentation accurate, reviewable, and useful.
+---
+
+# Documentation maintenance
+
+Documentation is part of the implementation. A change is incomplete when it changes a user-facing contract, operations process, or developer workflow but leaves the relevant documentation stale.
+
+## What must be documented
+
+- New service, feature, module, or repository ownership.
+- Setup/runtime/package-manager changes.
+- New environment variables and external dependencies.
+- API, event, Firestore, or SDK contract changes.
+- Data migrations and index/rule changes.
+- CI workflow and deployment branch/environment changes.
+- Operational recovery steps and known limitations.
+- Breaking changes and deprecation timelines.
+
+## Documentation placement
+
+- Repository README: project purpose, setup, scripts, architecture summary, environment and deploy entrypoint.
+- Source-adjacent docs: API contracts, domain behavior, schemas, generated code, and examples.
+- Strix Developer Documentation: cross-project standards, reusable patterns, and links to canonical project docs.
+- Runbooks: operational tasks with prerequisites, safe commands, verification, and rollback.
+
+Do not copy large project-specific runbooks into the central guide when a canonical source already exists. Link to it and identify the owner.
+
+## Writing standards
+
+Each procedure should state prerequisites, exact commands, expected results, failure modes, and recovery. Distinguish verified facts from recommendations and planned work. Version-sensitive guidance must name the repository and commit/date checked or point to its current manifest. Do not put secrets, private user records, or internal customer data in examples.
+
+## Review checklist
+
+- Are commands valid in the current repository?
+- Are supported runtime versions current?
+- Are environment names and deployment targets correct?
+- Are screenshots and API examples current and free of private data?
+- Does the change update the sidebar/index and related docs?
+- Is the guidance safe to run in production?
