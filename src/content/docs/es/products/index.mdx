@@ -1,33 +1,48 @@
 ---
-title: Índice de productos y plataformas
+title: Productos y plataformas
 description: Repositorios técnicos de Hugged, ImRabo y Strix Engineering Studio.
+template: splash
+hero:
+  title: Productos y plataformas.
+  tagline: Explora las arquitecturas y repositorios que impulsan nuestros productos.
+  actions:
+    - text: Volver a toda la documentación
+      link: /es/
+      icon: left-arrow
+      variant: minimal
 ---
 
-# Productos y plataformas
-
-Los repositorios y sus archivos README son la fuente de verdad para los comandos y las versiones.
+import { Card, CardGrid } from '@astrojs/starlight/components';
 
 ## Hugged
 
-- [Aplicación Flutter](https://github.com/hugged-family/hugged-application)
-- [Consola de administración](https://github.com/hugged-family/hugged-console)
-- [Cloud Functions](https://github.com/hugged-family/hugged-cloud-functions)
-- [Infraestructura Firebase](https://github.com/hugged-family/firebase-infrastructure)
+<CardGrid>
+  <Card title="Aplicación Flutter" icon="device-mobile">Aplicación móvil, BLoC y arquitectura limpia. [Repositorio →](https://github.com/hugged-family/hugged-application)</Card>
+  <Card title="Consola de administración" icon="monitor">Administración web y herramientas internas. [Repositorio →](https://github.com/hugged-family/hugged-console)</Card>
+  <Card title="Cloud Functions" icon="cloud">Funciones Firebase Gen 2 y servicios de backend. [Repositorio →](https://github.com/hugged-family/hugged-cloud-functions)</Card>
+  <Card title="Infraestructura Firebase" icon="database">Configuración, índices y reglas de Firestore. [Repositorio →](https://github.com/hugged-family/firebase-infrastructure)</Card>
+</CardGrid>
 
 ## ImRabo
 
-- [Backend](https://github.com/imrabo/backend)
-- [Desktop](https://github.com/imrabo/desktop)
-- [Workspace](https://github.com/imrabo/workspace)
-- [CLI de Python](https://github.com/imrabo/cli-py)
-- [Catálogo de conectores](https://github.com/imrabo/connectors)
-- [Catálogo de subagentes](https://github.com/imrabo/sub-agents)
+<CardGrid>
+  <Card title="Backend" icon="server">FastAPI, Python y servicios de plataforma. [Repositorio →](https://github.com/imrabo/backend)</Card>
+  <Card title="Desktop" icon="monitor">Aplicación de escritorio y runtime local de IA. [Repositorio →](https://github.com/imrabo/desktop)</Card>
+  <Card title="Workspace" icon="app-window">Entorno de trabajo web. [Repositorio →](https://github.com/imrabo/workspace)</Card>
+  <Card title="Python CLI" icon="terminal">Interfaz de línea de comandos local. [Repositorio →](https://github.com/imrabo/cli-py)</Card>
+  <Card title="Connectors" icon="plug">Catálogo declarativo de integraciones. [Repositorio →](https://github.com/imrabo/connectors)</Card>
+  <Card title="Sub-agents" icon="bot">Catálogo versionado de agentes especializados. [Repositorio →](https://github.com/imrabo/sub-agents)</Card>
+</CardGrid>
 
-## Strix
+## Strix Engineering Studio
 
-- [Sitio web](https://github.com/strix-engineering-studio/strix-website)
-- [Documentación de desarrolladores](https://github.com/strix-engineering-studio/strix-developer)
-- [Magical Stones web](https://github.com/strix-engineering-studio/magical-stones-web)
-- [Magical Stones consola](https://github.com/strix-engineering-studio/magical-stones-console)
-- [Magical Stones backend](https://github.com/strix-engineering-studio/magical-stones-backend)
-- [Classes360](https://github.com/strix-engineering-studio/classes360)
+<CardGrid>
+  <Card title="Strix Website" icon="globe">Sitio web institucional. [Repositorio →](https://github.com/strix-engineering-studio/strix-website)</Card>
+  <Card title="Developer Documentation" icon="book-open">Estándares y guías de ingeniería. [Repositorio →](https://github.com/strix-engineering-studio/strix-developer)</Card>
+  <Card title="Magical Stones Web" icon="shopping-bag">Experiencia de comercio electrónico. [Repositorio →](https://github.com/strix-engineering-studio/magical-stones-web)</Card>
+  <Card title="Magical Stones Console" icon="layout-dashboard">Administración de catálogo y operaciones. [Repositorio →](https://github.com/strix-engineering-studio/magical-stones-console)</Card>
+  <Card title="Magical Stones Backend" icon="server">Servicios de backend NestJS. [Repositorio →](https://github.com/strix-engineering-studio/magical-stones-backend)</Card>
+  <Card title="Classes360" icon="graduation-cap">Plataforma educativa y repositorio de producto. [Repositorio →](https://github.com/strix-engineering-studio/classes360)</Card>
+</CardGrid>
+
+Los repositorios y sus configuraciones son la fuente de verdad para comandos, dependencias y versiones.
