@@ -1,33 +1,48 @@
 ---
-title: 제품 및 플랫폼 색인
-description: Hugged, ImRabo, Strix Engineering Studio의 기술 저장소.
+title: 제품 및 플랫폼
+description: 각 저장소의 README와 설정 파일이 명령어 및 버전에 대한 기준 문서입니다.
+template: splash
+hero:
+  title: 제품 및 플랫폼.
+  tagline: 제품을 뒷받침하는 아키텍처와 저장소를 살펴보세요.
+  actions:
+    - text: 문서로 돌아가기
+      link: /ko/
+      icon: left-arrow
+      variant: minimal
 ---
 
-# 제품 및 플랫폼
-
-각 저장소의 README와 설정 파일이 명령어 및 버전에 대한 기준 문서입니다.
+import { Card, CardGrid } from '@astrojs/starlight/components';
 
 ## Hugged
 
-- [Flutter 앱](https://github.com/hugged-family/hugged-application)
-- [관리자 콘솔](https://github.com/hugged-family/hugged-console)
-- [Cloud Functions](https://github.com/hugged-family/hugged-cloud-functions)
-- [Firebase 인프라](https://github.com/hugged-family/firebase-infrastructure)
+<CardGrid>
+  <Card title="Flutter 앱" icon="code">모바일 앱, BLoC 및 클린 아키텍처. [저장소 →](https://github.com/hugged-family/hugged-application)</Card>
+  <Card title="관리자 콘솔" icon="code">웹 기반 관리 애플리케이션. [저장소 →](https://github.com/hugged-family/hugged-console)</Card>
+  <Card title="Cloud Functions" icon="code">Firebase Gen 2 함수 및 백엔드 서비스. [저장소 →](https://github.com/hugged-family/hugged-cloud-functions)</Card>
+  <Card title="Firebase 인프라" icon="code">Firestore 설정, 인덱스 및 규칙. [저장소 →](https://github.com/hugged-family/firebase-infrastructure)</Card>
+</CardGrid>
 
 ## ImRabo
 
-- [백엔드](https://github.com/imrabo/backend)
-- [데스크톱](https://github.com/imrabo/desktop)
-- [Workspace](https://github.com/imrabo/workspace)
-- [Python CLI](https://github.com/imrabo/cli-py)
-- [커넥터 카탈로그](https://github.com/imrabo/connectors)
-- [서브에이전트 카탈로그](https://github.com/imrabo/sub-agents)
+<CardGrid>
+  <Card title="백엔드" icon="code">FastAPI, Python 및 플랫폼 서비스. [저장소 →](https://github.com/imrabo/backend)</Card>
+  <Card title="데스크톱" icon="code">데스크톱 앱 및 로컬 AI 런타임. [저장소 →](https://github.com/imrabo/desktop)</Card>
+  <Card title="Workspace" icon="code">웹 작업 공간. [저장소 →](https://github.com/imrabo/workspace)</Card>
+  <Card title="Python CLI" icon="code">로컬 명령줄 인터페이스. [저장소 →](https://github.com/imrabo/cli-py)</Card>
+  <Card title="커넥터 카탈로그" icon="code">선언형 통합 카탈로그. [저장소 →](https://github.com/imrabo/connectors)</Card>
+  <Card title="서브에이전트 카탈로그" icon="code">버전 관리되는 전문 에이전트. [저장소 →](https://github.com/imrabo/sub-agents)</Card>
+</CardGrid>
 
-## Strix
+## Strix Engineering Studio
 
-- [웹사이트](https://github.com/strix-engineering-studio/strix-website)
-- [개발자 문서](https://github.com/strix-engineering-studio/strix-developer)
-- [Magical Stones 웹](https://github.com/strix-engineering-studio/magical-stones-web)
-- [Magical Stones 콘솔](https://github.com/strix-engineering-studio/magical-stones-console)
-- [Magical Stones 백엔드](https://github.com/strix-engineering-studio/magical-stones-backend)
-- [Classes360](https://github.com/strix-engineering-studio/classes360)
+<CardGrid>
+  <Card title="Strix 웹사이트" icon="code">Strix 공식 웹사이트. [저장소 →](https://github.com/strix-engineering-studio/strix-website)</Card>
+  <Card title="개발자 문서" icon="code">엔지니어링 표준 및 가이드. [저장소 →](https://github.com/strix-engineering-studio/strix-developer)</Card>
+  <Card title="Magical Stones 웹" icon="code">전자상거래 경험. [저장소 →](https://github.com/strix-engineering-studio/magical-stones-web)</Card>
+  <Card title="Magical Stones 콘솔" icon="code">카탈로그 및 운영 관리. [저장소 →](https://github.com/strix-engineering-studio/magical-stones-console)</Card>
+  <Card title="Magical Stones 백엔드" icon="code">NestJS 백엔드 서비스. [저장소 →](https://github.com/strix-engineering-studio/magical-stones-backend)</Card>
+  <Card title="Classes360" icon="code">교육 플랫폼. [저장소 →](https://github.com/strix-engineering-studio/classes360)</Card>
+</CardGrid>
+
+각 저장소의 README와 설정 파일이 명령어 및 버전에 대한 기준 문서입니다.
