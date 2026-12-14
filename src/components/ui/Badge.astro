@@ -1,5 +1,6 @@
 ---
 interface Props { variant?: 'default' | 'secondary' | 'outline' | 'destructive'; class?: string; }
 const { variant = 'default', class: className = '' } = Astro.props;
+const classes = ['ui-badge', `ui-badge--${variant}`, className].filter(Boolean).join(' ');
 ---
-<span class={['ui-badge', `ui-badge--${variant}`, className]}><slot /></span>
+<span class={classes}><slot /></span>
