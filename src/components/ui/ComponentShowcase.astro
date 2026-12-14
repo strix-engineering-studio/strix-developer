@@ -1,0 +1,9 @@
+---
+interface Props { title: string; description?: string; }
+const { title, description } = Astro.props;
+---
+<section class="ui-showcase">
+  <div class="ui-showcase__heading"><h3>{title}</h3>{description && <p>{description}</p>}</div>
+  <div class="ui-showcase__preview"><slot name="preview" /></div>
+  <div class="ui-showcase__code"><slot name="code" /></div>
+</section>
