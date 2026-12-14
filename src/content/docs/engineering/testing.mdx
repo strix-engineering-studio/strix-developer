@@ -1,15 +1,49 @@
 ---
 title: Testing strategy
-description: Testing layers and minimum expectations for critical behavior.
+description: Layered testing and measurable quality gates for critical behavior.
 ---
 
 # Testing strategy
 
-Use tests at the layer where behavior is best verified.
+Tests are chosen to reduce risk at the layer where behavior is best verified. Coverage is a signal, not proof of correctness.
 
-- Unit tests: domain rules, pure functions, and transformations.
-- Integration tests: persistence, external adapters, and service boundaries.
-- Contract tests: API and event schemas shared across systems.
-- End-to-end tests: critical user journeys and release-blocking workflows.
+## Test layers
 
-Critical business rules and payment, identity, permission, and data-mutation flows require focused tests. Record known gaps rather than implying unverified coverage.
+| Layer | Verifies | Examples |
+| --- | --- | --- |
+| Unit | Deterministic business rules and transformations | Pricing, state transitions, schema validation |
+| Component/widget | UI behavior and accessibility | Form validation, empty/error/loading states |
+| Integration | Collaboration across a real boundary | Database adapter, repository, Firebase emulator |
+| Contract | Compatibility between independently deployed systems | REST payload, Firestore document, event schema |
+| End-to-end | Critical user journey | Login, checkout, purchase fulfilment, deployment smoke test |
+
+## Risk-first priorities
+
+Always prioritize tests for authentication/authorization, money movement, entitlements, data mutation, tenant isolation, webhook processing, migrations, and public API contracts.
+
+For payments, cover signature validation, duplicate delivery, invalid amount/currency, state transitions, provider timeouts, refund paths, and fulfilment retries. For migrations, cover dry-run output, already-migrated records, partial failure, resume behavior, verification, and rollback plan.
+
+## Framework guidance
+
+- TypeScript: use the repository's test runner (Vitest/Jest) and test service/domain behavior without unnecessary framework bootstrapping.
+- Python: use pytest; isolate external services and test async behavior correctly.
+- Flutter: use flutter_test and the project's mock library; test BLoC transitions and repository contracts.
+- Firebase: use Emulator Suite where possible and test rules with the Firebase rules testing tools.
+- Frontend: test form schemas, feature hooks, data transformations, accessibility-critical interactions, and core flows.
+
+## Coverage
+
+A target of 80% line/branch coverage may be adopted for critical production modules where it is meaningful. Do not make the entire release depend on a single aggregate number if generated code, framework glue, or unreachable platform code distort it. Do not lower thresholds to hide regressions. Report gaps explicitly and add tests for high-risk paths first.
+
+## Test quality
+
+- Tests must assert behavior, not implementation details.
+- Avoid relying on shared mutable state or test execution order.
+- Use synthetic data and deterministic clocks/IDs where possible.
+- Avoid network calls to live production services in CI.
+- Keep flaky tests visible; quarantine only with an owner and remediation issue.
+- Add regression tests for every fixed defect where a test can reproduce it.
+
+## Required evidence in a pull request
+
+State which commands ran, the result, and any commands that were not run. Do not write "tests passed" when only a build or lint command was executed.
