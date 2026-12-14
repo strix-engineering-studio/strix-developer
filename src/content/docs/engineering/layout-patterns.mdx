@@ -1,0 +1,58 @@
+---
+title: Application layout patterns
+description: Shared responsive layout conventions for Strix applications built with shadcn/ui.
+---
+
+# Application layout patterns
+
+Compose application layouts from shared shadcn primitives and a small set of project-owned layout components. A page should not reimplement its own sidebar, header, content width, spacing scale, or mobile navigation.
+
+## Suggested structure
+
+```text
+app/
+  (application)/
+    layout.tsx
+components/
+  layout/
+    app-shell.tsx
+    app-sidebar.tsx
+    app-header.tsx
+    page-header.tsx
+    content-container.tsx
+  ui/                       # shadcn source components
+features/
+  <feature>/
+    components/
+    pages/
+```
+
+## Reference composition
+
+```tsx
+import { AppShell } from '@/components/layout/app-shell';
+import { PageHeader } from '@/components/layout/page-header';
+import { Button } from '@/components/ui/button';
+
+export default function CustomersPage() {
+  return (
+    <AppShell>
+      <PageHeader title="Customers" description="Manage customer records." actions={<Button>Add customer</Button>} />
+      {/* Feature-owned content */}
+    </AppShell>
+  );
+}
+```
+
+## Layout rules
+
+- Desktop: persistent navigation and flexible workspace; add a right panel only when it improves the task.
+- Mobile: collapse sidebar into a shadcn Sheet and expose a clear navigation trigger.
+- Keep page containers and spacing tokens consistent.
+- Align page title, description, breadcrumbs, and actions; stack actions on narrow screens.
+- Use Grid for dashboard regions and Flexbox for toolbars.
+- Give tables a bounded horizontal scroll container on mobile.
+- Coordinate sticky header/sidebar offsets to avoid overlapping scroll regions.
+- Use Skeleton for predictable loading layouts, Alert for persistent failures, and Sonner for transient completion feedback.
+- Use whitespace and Separator where sufficient; do not wrap every section in a Card.
+- All icon-only controls need accessible labels; dialogs and sheets must manage focus and support Escape.
