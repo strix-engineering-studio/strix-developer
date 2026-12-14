@@ -2,5 +2,6 @@
 interface Props { class?: string; as?: 'article' | 'section' | 'div'; }
 const { class: className = '', as = 'article' } = Astro.props;
 const Tag = as;
+const classes = ['ui-card', className].filter(Boolean).join(' ');
 ---
-<Tag class={['ui-card', className]}><slot /></Tag>
+<Tag class={classes}><slot /></Tag>
