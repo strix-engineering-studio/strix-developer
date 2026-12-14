@@ -16,6 +16,11 @@ hero:
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Alert, Badge, Button, Callout, Separator } from '../../components/ui';
+
+<Callout tone="info" title="Engineering standard">
+  Shared components, layouts, and design tokens are documented in the UI component system. React applications should use shadcn/ui; this Astro documentation site uses its matching Astro component layer.
+</Callout>
 
 ## All documentation
 
@@ -27,6 +32,10 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
   <Card title="Engineering" icon="setting">
     Architecture, repository conventions, TypeScript, backend, Flutter, AI integration, and security.
     [Explore engineering →](/engineering/architecture/)
+  </Card>
+  <Card title="UI system" icon="components">
+    shadcn/ui standards, reusable primitives, responsive application shells, and layout recipes.
+    [Explore UI system →](/engineering/ui-components/)
   </Card>
   <Card title="Testing and quality" icon="check-circle">
     Unit, integration, contract, and end-to-end testing with risk-based quality gates.
@@ -48,10 +57,6 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
     Technical entrypoints for Hugged, ImRabo, Magical Stones, Classes360, and Strix projects.
     [Browse repositories →](/products/)
   </Card>
-  <Card title="Troubleshooting" icon="alert-circle">
-    Diagnose incidents, validate changes, and recover services with repeatable runbooks.
-    [Open troubleshooting →](/operations/troubleshooting/)
-  </Card>
 </CardGrid>
 
 ## Engineering across product families
@@ -71,6 +76,19 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
   </Card>
 </CardGrid>
 
+## Quick links
+
+<Badge variant="secondary">UI guidelines</Badge>
+<Button href="/engineering/ui-components/" variant="outline" size="sm">shadcn component system</Button>
+<Button href="/engineering/layout-patterns/" variant="outline" size="sm">Layout patterns</Button>
+<Button href="/engineering/component-catalog/" variant="outline" size="sm">Component catalog</Button>
+
+<Separator />
+
 ## Working agreement
 
 Start with the shared standards, then check the owning repository's README, package manifest, lockfile, workflow, and environment configuration. Repository-specific configuration is authoritative for exact commands and supported versions. The handbook describes how we work; it does not claim that every recommendation is already implemented in every repository.
+
+<Alert title="Source of truth">
+  Use the official React shadcn components in React products. Components in this repository's `src/components/ui` are Astro-native documentation components and should not be copied into React products.
+</Alert>
