@@ -1,0 +1,35 @@
+---
+title: shadcn component catalog
+description: Component inventory and usage standards for Strix product interfaces.
+---
+
+# shadcn component catalog
+
+This is the preferred component inventory for Strix React interfaces. Use shadcn/ui source components and compose them into feature-level UI. Add only components a project needs.
+
+- **Actions:** Button, Toggle, Toggle Group.
+- **Feedback:** Alert, Alert Dialog, Sonner, Progress, Skeleton.
+- **Data display:** Avatar, Badge, Card, Table.
+- **Navigation:** Breadcrumb, Menubar, Navigation Menu, Pagination.
+- **Forms:** Checkbox, Form, Input, Label, Radio Group, Select, Slider, Switch, Textarea.
+- **Overlays:** Dialog, Dropdown Menu, Popover, Sheet, Tooltip.
+- **Structure:** Accordion, Collapsible, Scroll Area, Separator, Tabs.
+
+## Select the correct primitive
+
+| Need | Prefer |
+| --- | --- |
+| Navigate | Link or Button with `asChild` |
+| Run an action | Button |
+| Choose one value | Select or Radio Group |
+| Choose multiple independent values | Checkbox |
+| Toggle an immediate setting | Switch |
+| Contextual actions | Dropdown Menu |
+| Confirm destructive action | Alert Dialog |
+| Mobile navigation drawer | Sheet |
+| Related content views | Tabs |
+| Persistent failure | Alert |
+| Transient completion feedback | Sonner |
+| Loading placeholder | Skeleton |
+
+Keep a single source of truth for colors, spacing, typography, borders, radius, and focus tokens. Customized components must retain semantic behavior and keyboard accessibility. Do not replace a tested primitive with a styled div.
