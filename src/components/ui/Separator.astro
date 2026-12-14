@@ -1,0 +1,5 @@
+---
+interface Props { orientation?: 'horizontal' | 'vertical'; decorative?: boolean; }
+const { orientation = 'horizontal', decorative = true } = Astro.props;
+---
+<div class={['ui-separator', `ui-separator--${orientation}']} role={decorative ? undefined : 'separator'} aria-orientation={decorative ? undefined : orientation}></div>
