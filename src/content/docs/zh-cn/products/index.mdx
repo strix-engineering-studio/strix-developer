@@ -1,33 +1,48 @@
 ---
-title: 产品与平台索引
-description: Hugged、ImRabo 和 Strix Engineering Studio 的技术仓库。
+title: 产品与平台
+description: 每个仓库的 README 和配置文件是命令及版本信息的权威来源。
+template: splash
+hero:
+  title: 产品与平台.
+  tagline: 探索支撑我们产品的架构和代码仓库。
+  actions:
+    - text: 返回文档
+      link: /zh-cn/
+      icon: left-arrow
+      variant: minimal
 ---
 
-# 产品与平台
-
-每个仓库的 README 和配置文件是命令及版本信息的权威来源。
+import { Card, CardGrid } from '@astrojs/starlight/components';
 
 ## Hugged
 
-- [Flutter 应用](https://github.com/hugged-family/hugged-application)
-- [管理控制台](https://github.com/hugged-family/hugged-console)
-- [Cloud Functions](https://github.com/hugged-family/hugged-cloud-functions)
-- [Firebase 基础设施](https://github.com/hugged-family/firebase-infrastructure)
+<CardGrid>
+  <Card title="Flutter 应用" icon="code">移动应用、BLoC 和整洁架构。 [代码仓库 →](https://github.com/hugged-family/hugged-application)</Card>
+  <Card title="管理控制台" icon="code">Web 管理应用。 [代码仓库 →](https://github.com/hugged-family/hugged-console)</Card>
+  <Card title="Cloud Functions" icon="code">Firebase Gen 2 函数和后端服务。 [代码仓库 →](https://github.com/hugged-family/hugged-cloud-functions)</Card>
+  <Card title="Firebase 基础设施" icon="code">Firestore 配置、索引和规则。 [代码仓库 →](https://github.com/hugged-family/firebase-infrastructure)</Card>
+</CardGrid>
 
 ## ImRabo
 
-- [后端](https://github.com/imrabo/backend)
-- [桌面应用](https://github.com/imrabo/desktop)
-- [Workspace](https://github.com/imrabo/workspace)
-- [Python CLI](https://github.com/imrabo/cli-py)
-- [连接器目录](https://github.com/imrabo/connectors)
-- [子代理目录](https://github.com/imrabo/sub-agents)
+<CardGrid>
+  <Card title="后端" icon="code">FastAPI、Python 和平台服务。 [代码仓库 →](https://github.com/imrabo/backend)</Card>
+  <Card title="桌面应用" icon="code">桌面应用和本地 AI 运行时。 [代码仓库 →](https://github.com/imrabo/desktop)</Card>
+  <Card title="Workspace" icon="code">Web 工作空间。 [代码仓库 →](https://github.com/imrabo/workspace)</Card>
+  <Card title="Python CLI" icon="code">本地命令行界面。 [代码仓库 →](https://github.com/imrabo/cli-py)</Card>
+  <Card title="连接器目录" icon="code">声明式集成目录。 [代码仓库 →](https://github.com/imrabo/connectors)</Card>
+  <Card title="子代理目录" icon="code">版本化的专业代理。 [代码仓库 →](https://github.com/imrabo/sub-agents)</Card>
+</CardGrid>
 
-## Strix
+## Strix Engineering Studio
 
-- [官方网站](https://github.com/strix-engineering-studio/strix-website)
-- [开发者文档](https://github.com/strix-engineering-studio/strix-developer)
-- [Magical Stones Web](https://github.com/strix-engineering-studio/magical-stones-web)
-- [Magical Stones Console](https://github.com/strix-engineering-studio/magical-stones-console)
-- [Magical Stones Backend](https://github.com/strix-engineering-studio/magical-stones-backend)
-- [Classes360](https://github.com/strix-engineering-studio/classes360)
+<CardGrid>
+  <Card title="Strix 网站" icon="code">Strix 官方网站。 [代码仓库 →](https://github.com/strix-engineering-studio/strix-website)</Card>
+  <Card title="开发者文档" icon="code">工程标准和开发指南。 [代码仓库 →](https://github.com/strix-engineering-studio/strix-developer)</Card>
+  <Card title="Magical Stones Web" icon="code">电子商务体验。 [代码仓库 →](https://github.com/strix-engineering-studio/magical-stones-web)</Card>
+  <Card title="Magical Stones Console" icon="code">商品目录和运营管理。 [代码仓库 →](https://github.com/strix-engineering-studio/magical-stones-console)</Card>
+  <Card title="Magical Stones Backend" icon="code">NestJS 后端服务。 [代码仓库 →](https://github.com/strix-engineering-studio/magical-stones-backend)</Card>
+  <Card title="Classes360" icon="code">教育平台。 [代码仓库 →](https://github.com/strix-engineering-studio/classes360)</Card>
+</CardGrid>
+
+每个仓库的 README 和配置文件是命令及版本信息的权威来源。
