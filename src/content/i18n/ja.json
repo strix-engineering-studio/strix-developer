@@ -1,0 +1,21 @@
+{
+  "search.label": "ドキュメントを検索",
+  "search.reset": "検索をクリア",
+  "search.submit": "検索を送信",
+  "search.cancel": "キャンセル",
+  "search.devWarning": "検索は公開サイトでのみ利用できます。",
+  "tableOfContents.onThisPage": "このページの内容",
+  "expressiveCode.copyButtonCopied": "コピーしました",
+  "expressiveCode.copyButtonTooltip": "クリップボードにコピー",
+  "page.editLink": "このページを編集",
+  "page.lastUpdated": "最終更新",
+  "page.previousLink": "前へ",
+  "page.nextLink": "次へ",
+  "page.title": "Strix 開発者ドキュメント",
+  "sidebar.start": "はじめに",
+  "themeSelect.dark": "ダーク",
+  "themeSelect.light": "ライト",
+  "themeSelect.auto": "自動",
+  "localeSelect.label": "言語",
+  "skipLink.label": "メインコンテンツへスキップ"
+}
