@@ -1,0 +1,20 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'default' | 'secondary' | 'outline' | 'ghost' | 'link' | 'destructive';
+  size?: 'default' | 'sm' | 'lg' | 'icon';
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  class?: string;
+}
+const { href, variant = 'default', size = 'default', type = 'button', disabled = false, class: className = '' } = Astro.props;
+---
+{href ? (
+  <a class={['ui-button', `ui-button--${variant}`, `ui-button--${size}`, className]} href={href} aria-disabled={disabled ? 'true' : undefined} tabindex={disabled ? -1 : undefined}>
+    <slot />
+  </a>
+) : (
+  <button class={['ui-button', `ui-button--${variant}`, `ui-button--${size}`, className]} type={type} disabled={disabled}>
+    <slot />
+  </button>
+)}
