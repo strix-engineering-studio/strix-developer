@@ -1,28 +1,43 @@
 ---
 title: Documentation développeur Strix
-description: Guide d'ingénierie, de développement et d'exploitation de Strix Engineering Studio.
+description: Guides techniques et normes d'ingénierie des systèmes Strix.
+template: splash
+hero:
+  title: Construire avec clarté.
+  tagline: Documentation d'ingénierie pour les systèmes que nous concevons, intégrons et exploitons.
+  actions:
+    - text: Explorer la documentation
+      link: /fr/getting-started/onboarding/
+      icon: right-arrow
+      variant: primary
+    - text: Parcourir les dépôts
+      link: /fr/products/
+      variant: minimal
 ---
 
-# Documentation développeur Strix
+import { Card, CardGrid } from '@astrojs/starlight/components';
 
-Une référence technique commune pour concevoir, construire, intégrer, tester et maintenir les systèmes de Strix Engineering Studio.
+## Toute la documentation
 
-## Explorer la documentation
+<CardGrid>
+  <Card title="Pour commencer" icon="rocket">Accueil des développeurs, configuration locale et flux de travail. [Commencer →](/fr/getting-started/onboarding/)</Card>
+  <Card title="Ingénierie" icon="setting">Architecture, TypeScript, backend, Flutter, IA et sécurité. [Explorer →](/fr/engineering/architecture/)</Card>
+  <Card title="Tests et qualité" icon="check-circle">Tests unitaires, intégration, contrats et parcours complets. [Stratégie de test →](/fr/engineering/testing/)</Card>
+  <Card title="Build et livraison" icon="workflow">CI/CD, branches, déploiement et vérification des versions. [CI/CD →](/fr/operations/ci-cd/)</Card>
+  <Card title="Données et infrastructure" icon="database">Firebase, Firestore, migrations, vérification et récupération. [Opérations de données →](/fr/operations/firebase-and-data-operations/)</Card>
+  <Card title="Systèmes IA" icon="brain">Fournisseurs de modèles, MCP, connecteurs et exécution sûre des outils. [Ingénierie IA →](/fr/engineering/ai-and-integrations/)</Card>
+  <Card title="Produits et plateformes" icon="apps">Références techniques Hugged, ImRabo et Strix. [Dépôts →](/fr/products/)</Card>
+  <Card title="Dépannage" icon="alert-circle">Diagnostic, incidents et restauration opérationnelle. [Guide →](/fr/operations/troubleshooting/)</Card>
+</CardGrid>
 
-- **Pour commencer :** accueil des développeurs et configuration locale.
-- **Ingénierie :** architecture, normes des dépôts, TypeScript, backend, Flutter, IA, sécurité et tests.
-- **Opérations :** CI/CD, Firebase, migrations, déploiement et dépannage.
-- **Produits et plateformes :** références techniques de Hugged, ImRabo et Strix.
+## Familles de produits
 
-## Principes d'ingénierie
+<CardGrid>
+  <Card title="Hugged" icon="device-mobile">Flutter, BLoC, Firebase, Cloud Functions et paiements. [Dépôts →](/fr/products/)</Card>
+  <Card title="ImRabo" icon="brain">Services IA, applications desktop et web, CLI, SDK et connecteurs. [Dépôts →](/fr/products/)</Card>
+  <Card title="Strix Engineering Studio" icon="code">Produits web, services NestJS et normes d'ingénierie. [Dépôts →](/fr/products/)</Card>
+</CardGrid>
 
-1. Privilégier la correction et les contrats explicites.
-2. Séparer les responsabilités métier, présentation, persistance et infrastructure.
-3. Appliquer la sécurité par défaut et le moindre privilège.
-4. Tester en priorité les flux à haut risque.
-5. Garantir des livraisons reproductibles avec CI et revue.
-6. Documenter la vérification et la récupération des changements en production.
+## Accord d'ingénierie
 
-Consultez l'[index des produits et plateformes](/fr/products/).
-
-> Certains articles techniques sont encore disponibles uniquement en anglais. Le choix d'une langue ne signifie pas que les articles non traduits sont déjà localisés.
+Consultez les normes communes, puis le README, les manifestes et les workflows du dépôt responsable. La configuration actuelle du projet fait autorité pour les versions et commandes exactes.
