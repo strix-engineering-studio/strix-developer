@@ -1,41 +1,76 @@
 ---
 title: Strix Developer Documentation
-description: Technical knowledge, implementation guides, and operational references for Strix Engineering Studio.
+description: Developer guides, engineering standards, platform references, and operational playbooks from Strix Engineering Studio.
+template: splash
+hero:
+  title: Build with clarity.
+  tagline: Engineering documentation for the systems we build, integrate, and operate.
+  actions:
+    - text: Explore documentation
+      link: /getting-started/onboarding/
+      icon: right-arrow
+      variant: primary
+    - text: Browse repositories
+      link: /products/
+      variant: minimal
 ---
 
-# Strix Developer Documentation
+import { Card, CardGrid } from '@astrojs/starlight/components';
 
-A shared engineering handbook for building, integrating, deploying, and maintaining Strix Engineering Studio systems and partner product codebases.
+## All documentation
 
-## How to use this documentation
+<CardGrid stagger>
+  <Card title="Get started" icon="rocket">
+    Developer onboarding, workstation setup, local environments, and your first contribution.
+    [Open getting started →](/getting-started/onboarding/)
+  </Card>
+  <Card title="Engineering" icon="setting">
+    Architecture, repository conventions, TypeScript, backend, Flutter, AI integration, and security.
+    [Explore engineering →](/engineering/architecture/)
+  </Card>
+  <Card title="Testing and quality" icon="check-circle">
+    Unit, integration, contract, and end-to-end testing with risk-based quality gates.
+    [Read testing strategy →](/engineering/testing/)
+  </Card>
+  <Card title="Build and release" icon="workflow">
+    CI/CD workflows, branch promotion, deployment, and release verification.
+    [Explore CI/CD →](/operations/ci-cd/)
+  </Card>
+  <Card title="Data and infrastructure" icon="database">
+    Firebase environments, Firestore rules and indexes, migrations, verification, and rollback.
+    [Read data operations →](/operations/firebase-and-data-operations/)
+  </Card>
+  <Card title="AI systems" icon="brain">
+    Model providers, MCP, connector catalogs, specialist agents, and safe tool execution.
+    [Explore AI engineering →](/engineering/ai-and-integrations/)
+  </Card>
+  <Card title="Products and platforms" icon="apps">
+    Technical entrypoints for Hugged, ImRabo, Magical Stones, Classes360, and Strix projects.
+    [Browse repositories →](/products/)
+  </Card>
+  <Card title="Troubleshooting" icon="alert-circle">
+    Diagnose incidents, validate changes, and recover services with repeatable runbooks.
+    [Open troubleshooting →](/operations/troubleshooting/)
+  </Card>
+</CardGrid>
 
-Start with the cross-project engineering standards, then follow the owning repository's README and current configuration for exact commands, runtime versions, and environment details. The handbook defines shared practices; it does not override a repository's actual code or deployment configuration.
+## Engineering across product families
 
-## Documentation areas
+<CardGrid>
+  <Card title="Hugged" icon="device-mobile">
+    Flutter, BLoC, Firebase, Cloud Functions, payment workflows, and Firebase infrastructure.
+    [Repository index →](/products/)
+  </Card>
+  <Card title="ImRabo" icon="brain">
+    AI platform services, desktop and web applications, CLI tools, SDKs, connectors, and sub-agents.
+    [Repository index →](/products/)
+  </Card>
+  <Card title="Strix Engineering Studio" icon="code">
+    Web products, NestJS services, product engineering, shared design systems, and delivery standards.
+    [Repository index →](/products/)
+  </Card>
+</CardGrid>
 
-- **Getting started:** onboarding, local setup, and developer workflow.
-- **Engineering:** repository standards, TypeScript web systems, backend services, Flutter, AI integrations, security, and testing.
-- **Operations:** CI/CD, Firebase/data operations, deployment, troubleshooting, and documentation maintenance.
-- **Products and platforms:** repository inventory and product-family entrypoints.
+## Working agreement
 
-## Engineering principles
-
-1. **Correctness before speed:** define contracts and acceptance criteria before implementation.
-2. **Explicit ownership:** keep domain, presentation, persistence, and infrastructure responsibilities clear.
-3. **Secure by default:** least privilege, validated boundaries, external secret storage, and minimal data collection.
-4. **Test risk, not just lines:** prioritize payments, identity, permissions, migrations, integrations, and critical user journeys.
-5. **Reproducible delivery:** lock dependencies, pin runtimes, run deterministic CI, and promote reviewed commits.
-6. **Operational readiness:** every production change has verification, observability, and recovery steps.
-7. **Documentation with code:** update the source README and relevant technical docs when behavior or operations change.
-
-## Product families covered
-
-- **Hugged:** Flutter application, Next.js console/website, Firebase Cloud Functions, Firebase infrastructure.
-- **ImRabo:** AI platform across backend, desktop/web, CLI, extensions, SDKs, connectors, and sub-agent catalogs.
-- **Strix projects:** customer and product systems spanning web, backend, mobile, Firebase, and developer tooling.
-
-See the [product and platform index](/products/) for repository links.
-
-## Repository-specific truth
-
-Tool versions, exact commands, branch policies, secrets, and infrastructure targets change. Before running a command, verify it against the current repository's `README.md`, `package.json`, lockfile, `pyproject.toml`, `pubspec.yaml`, workflow files, and environment configuration. Never infer that a project uses a tool merely because another repository does.
+Start with the shared standards, then check the owning repository's README, package manifest, lockfile, workflow, and environment configuration. Repository-specific configuration is authoritative for exact commands and supported versions. The handbook describes how we work; it does not claim that every recommendation is already implemented in every repository.
