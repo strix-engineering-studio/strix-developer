@@ -1,21 +1,66 @@
 ---
 title: CI/CD
-description: Continuous integration and delivery expectations.
+description: Quality gates, environment promotion, and deployment automation.
 ---
 
 # CI/CD
 
-A project's pipeline should make quality gates visible and reproducible.
+CI should validate every change before it is eligible for deployment. CD should deploy only a reviewed commit to the intended environment.
 
-## Baseline checks
+## CI baseline
 
-- Dependency installation from the committed lockfile
-- Formatting and linting
-- Type checking where supported
-- Unit and integration tests
-- Production build
-- Security and dependency checks appropriate to the project
+For a Node/TypeScript repository, the normal order is:
 
-## Release process
+1. Checkout source.
+2. Set the runtime version declared by the repository.
+3. Install from the lockfile using a frozen/clean install.
+4. Validate formatting.
+5. Run lint and static/type checks.
+6. Run unit and integration tests.
+7. Build production artifacts.
+8. Run dependency/security checks and publish test/build artifacts where useful.
 
-Separate validation from deployment. Protect production credentials with repository or environment secrets, prefer short-lived identity federation where supported, and keep deployment logs accessible.
+For Python, use the repository's locked Poetry/pip tooling and run formatter/linter, type checks, tests, coverage, and security checks configured there. For Flutter, use the pinned Flutter/Dart SDK, `flutter pub get`, `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test`, then flavor-specific build validation.
+
+Do not add a CI step whose command is absent from the repository. Keep local and CI commands aligned.
+
+## GitHub Actions
+
+- Set explicit workflow permissions; start with `contents: read` and add only required scopes.
+- Pin actions to reviewed stable major versions or immutable SHAs according to repository policy.
+- Use concurrency groups to prevent stale runs from deploying over newer commits.
+- Separate pull-request validation from deployment jobs.
+- Require successful CI before deployment.
+- Use GitHub Environments with required reviewers for production where available.
+- Pass secrets through environment-scoped secret references; never echo secret values.
+- Prefer OIDC/workload identity federation over long-lived service-account JSON where supported.
+- Cache package downloads safely; do not cache credentials or mutable build outputs that can corrupt deployments.
+- Keep dependency/security audit failures visible. If a non-blocking audit is temporarily allowed, document the finding and remediation issue; do not hide it indefinitely.
+
+## Environment mapping
+
+Common multi-environment repositories use:
+
+| Branch | Environment | Intended target |
+| --- | --- | --- |
+| `develop` | development | isolated dev services/data |
+| `staging` | staging | release candidate verification |
+| `main` | production | live service |
+
+A workflow must derive deployment target from trusted branch/environment configuration, not user-controlled input. Echo the target project identifier (not credentials) and fail if it is empty or unexpected. Production must never silently fall through from an unknown branch to production.
+
+## Hugged Firebase example
+
+The reviewed Hugged Cloud Functions workflow uses Node 24, npm lockfile installation, TypeScript build, ESLint, a dependency audit, and Firebase deployment using Google authentication. Its branch/environment mapping is implemented in that repository's workflow; verify its current project IDs and secret mechanism before copying it. The mobile application separately selects environment through Flutter flavor and entrypoint.
+
+## Static sites and catalogs
+
+Some ImRabo catalogs and static sites validate and publish from `main` only. Preserve the simpler flow where there is no independent staging deployment. Do not force the three-branch deployment model onto a static public registry.
+
+## Release safety
+
+- Build once and promote the same immutable artifact where the platform supports it.
+- Keep configuration external to the artifact.
+- Run post-deploy smoke checks and verify the environment's actual health.
+- Avoid destructive infrastructure changes in the same deploy step as application code unless ordering and rollback are explicit.
+- Keep deploy logs, artifact identifiers, commit SHA, and release notes traceable.
