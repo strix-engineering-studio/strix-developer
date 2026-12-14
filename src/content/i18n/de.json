@@ -1,0 +1,21 @@
+{
+  "search.label": "Dokumentation durchsuchen",
+  "search.reset": "Suche zurücksetzen",
+  "search.submit": "Suche senden",
+  "search.cancel": "Abbrechen",
+  "search.devWarning": "Die Suche ist nur auf der veröffentlichten Website verfügbar.",
+  "tableOfContents.onThisPage": "Auf dieser Seite",
+  "expressiveCode.copyButtonCopied": "Kopiert",
+  "expressiveCode.copyButtonTooltip": "In die Zwischenablage kopieren",
+  "page.editLink": "Diese Seite bearbeiten",
+  "page.lastUpdated": "Zuletzt aktualisiert",
+  "page.previousLink": "Zurück",
+  "page.nextLink": "Weiter",
+  "page.title": "Strix-Entwicklerdokumentation",
+  "sidebar.start": "Erste Schritte",
+  "themeSelect.dark": "Dunkel",
+  "themeSelect.light": "Hell",
+  "themeSelect.auto": "Automatisch",
+  "localeSelect.label": "Sprache",
+  "skipLink.label": "Zum Hauptinhalt springen"
+}
