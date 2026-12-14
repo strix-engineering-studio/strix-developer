@@ -1,23 +1,41 @@
 ---
 title: Strix Developer Documentation
-description: Technical knowledge, implementation guides, and operational references for Strix systems.
+description: Technical knowledge, implementation guides, and operational references for Strix Engineering Studio.
 ---
 
 # Strix Developer Documentation
 
-A shared technical reference for building, integrating, deploying, and maintaining software systems at Strix Engineering Studio.
+A shared engineering handbook for building, integrating, deploying, and maintaining Strix Engineering Studio systems and partner product codebases.
+
+## How to use this documentation
+
+Start with the cross-project engineering standards, then follow the owning repository's README and current configuration for exact commands, runtime versions, and environment details. The handbook defines shared practices; it does not override a repository's actual code or deployment configuration.
 
 ## Documentation areas
 
-- **Getting started:** onboarding, tools, local setup, and development environments.
-- **Engineering:** architecture, coding standards, testing, and security.
-- **Operations:** CI/CD, deployment, observability, and troubleshooting.
-- **Products:** implementation details and integrations for individual Strix products.
+- **Getting started:** onboarding, local setup, and developer workflow.
+- **Engineering:** repository standards, TypeScript web systems, backend services, Flutter, AI integrations, security, and testing.
+- **Operations:** CI/CD, Firebase/data operations, deployment, troubleshooting, and documentation maintenance.
+- **Products and platforms:** repository inventory and product-family entrypoints.
 
-## Documentation principles
+## Engineering principles
 
-1. Make instructions reproducible.
-2. State prerequisites and supported versions.
-3. Prefer complete examples over fragments.
-4. Explain failure modes and recovery steps.
-5. Keep secrets and customer-confidential information out of this repository.
+1. **Correctness before speed:** define contracts and acceptance criteria before implementation.
+2. **Explicit ownership:** keep domain, presentation, persistence, and infrastructure responsibilities clear.
+3. **Secure by default:** least privilege, validated boundaries, external secret storage, and minimal data collection.
+4. **Test risk, not just lines:** prioritize payments, identity, permissions, migrations, integrations, and critical user journeys.
+5. **Reproducible delivery:** lock dependencies, pin runtimes, run deterministic CI, and promote reviewed commits.
+6. **Operational readiness:** every production change has verification, observability, and recovery steps.
+7. **Documentation with code:** update the source README and relevant technical docs when behavior or operations change.
+
+## Product families covered
+
+- **Hugged:** Flutter application, Next.js console/website, Firebase Cloud Functions, Firebase infrastructure.
+- **ImRabo:** AI platform across backend, desktop/web, CLI, extensions, SDKs, connectors, and sub-agent catalogs.
+- **Strix projects:** customer and product systems spanning web, backend, mobile, Firebase, and developer tooling.
+
+See the [product and platform index](/products/) for repository links.
+
+## Repository-specific truth
+
+Tool versions, exact commands, branch policies, secrets, and infrastructure targets change. Before running a command, verify it against the current repository's `README.md`, `package.json`, lockfile, `pyproject.toml`, `pubspec.yaml`, workflow files, and environment configuration. Never infer that a project uses a tool merely because another repository does.
