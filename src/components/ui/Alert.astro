@@ -1,8 +1,9 @@
 ---
 interface Props { variant?: 'default' | 'destructive'; title?: string; class?: string; }
 const { variant = 'default', title, class: className = '' } = Astro.props;
+const classes = ['ui-alert', `ui-alert--${variant}`, className].filter(Boolean).join(' ');
 ---
-<div class={['ui-alert', `ui-alert--${variant}`, className]} role={variant === 'destructive' ? 'alert' : 'status'}>
+<div class={classes} role={variant === 'destructive' ? 'alert' : 'status'}>
   {title && <h3 class="ui-alert__title">{title}</h3>}
   <div class="ui-alert__content"><slot /></div>
 </div>
