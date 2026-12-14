@@ -1,28 +1,43 @@
 ---
 title: Strix 開発者ドキュメント
-description: Strix Engineering Studio のエンジニアリング、開発、運用に関するガイド。
+description: Strix システムの技術ガイドとエンジニアリング標準。
+template: splash
+hero:
+  title: 明確に、確実に構築する。
+  tagline: 設計、統合、運用するシステムのためのエンジニアリングドキュメント。
+  actions:
+    - text: ドキュメントを見る
+      link: /ja/getting-started/onboarding/
+      icon: right-arrow
+      variant: primary
+    - text: リポジトリ一覧
+      link: /ja/products/
+      variant: minimal
 ---
 
-# Strix 開発者ドキュメント
+import { Card, CardGrid } from '@astrojs/starlight/components';
 
-Strix Engineering Studio のシステムを設計、構築、統合、テスト、保守するための技術リファレンスです。
+## すべてのドキュメント
 
-## ドキュメントを探す
+<CardGrid>
+  <Card title="はじめに" icon="rocket">開発者オンボーディング、環境構築、開発フロー。[開始する →](/ja/getting-started/onboarding/)</Card>
+  <Card title="エンジニアリング" icon="setting">アーキテクチャ、TypeScript、バックエンド、Flutter、AI、セキュリティ。[見る →](/ja/engineering/architecture/)</Card>
+  <Card title="テストと品質" icon="check-circle">ユニット、統合、契約、E2E テスト。[テスト戦略 →](/ja/engineering/testing/)</Card>
+  <Card title="ビルドとリリース" icon="workflow">CI/CD、ブランチ運用、デプロイ、リリース検証。[CI/CD →](/ja/operations/ci-cd/)</Card>
+  <Card title="データとインフラ" icon="database">Firebase、Firestore、データ移行、検証、復旧。[データ運用 →](/ja/operations/firebase-and-data-operations/)</Card>
+  <Card title="AI システム" icon="brain">モデルプロバイダー、MCP、コネクター、安全なツール実行。[AI エンジニアリング →](/ja/engineering/ai-and-integrations/)</Card>
+  <Card title="製品とプラットフォーム" icon="apps">Hugged、ImRabo、Strix の技術情報。[リポジトリ →](/ja/products/)</Card>
+  <Card title="トラブルシューティング" icon="alert-circle">障害診断、インシデント対応、運用復旧。[ガイド →](/ja/operations/troubleshooting/)</Card>
+</CardGrid>
 
-- **はじめに:** 開発者オンボーディングとローカル開発環境。
-- **エンジニアリング:** アーキテクチャ、リポジトリ標準、TypeScript、バックエンド、Flutter、AI、セキュリティ、テスト。
-- **運用:** CI/CD、Firebase、データ移行、デプロイ、トラブルシューティング。
-- **製品とプラットフォーム:** Hugged、ImRabo、Strix の技術リファレンス。
+## 製品ファミリー
 
-## エンジニアリング原則
+<CardGrid>
+  <Card title="Hugged" icon="device-mobile">Flutter、BLoC、Firebase、Cloud Functions、決済。[一覧 →](/ja/products/)</Card>
+  <Card title="ImRabo" icon="brain">AI サービス、デスクトップ/Web、CLI、SDK、コネクター。[一覧 →](/ja/products/)</Card>
+  <Card title="Strix Engineering Studio" icon="code">Web 製品、NestJS サービス、エンジニアリング標準。[一覧 →](/ja/products/)</Card>
+</CardGrid>
 
-1. 正確性と明確な契約を優先する。
-2. ドメイン、プレゼンテーション、永続化、インフラストラクチャの責務を分離する。
-3. 最小権限と安全なデフォルトを採用する。
-4. リスクの高い処理を優先してテストする。
-5. CI とレビューによって再現可能なリリースを行う。
-6. 本番変更には検証と復旧手順を含める。
+## エンジニアリングの約束
 
-[製品とプラットフォームの一覧](/ja/products/) を参照してください。
-
-> 一部の技術記事は現在英語のみです。翻訳されていない記事が日本語化済みであることを意味するものではありません。
+共通標準を確認したうえで、担当リポジトリの README、マニフェスト、ワークフローを確認してください。正確なバージョンとコマンドは各プロジェクトの設定を優先します。
