@@ -28,6 +28,10 @@ export default defineConfig({
         { label: 'Engineering', items: [
           { label: 'Architecture', slug: 'engineering/architecture' },
           { label: 'Code standards', slug: 'engineering/code-standards' },
+          { label: 'UI components and design system', slug: 'engineering/ui-components' },
+          { label: 'Component catalog', slug: 'engineering/component-catalog' },
+          { label: 'Layout patterns', slug: 'engineering/layout-patterns' },
+          { label: 'UI recipes', slug: 'engineering/ui-recipes' },
           { label: 'Repository standards', slug: 'engineering/repository-standards' },
           { label: 'TypeScript web engineering', slug: 'engineering/typescript-web' },
           { label: 'Backend services and APIs', slug: 'engineering/backend-services' },
@@ -47,7 +51,7 @@ export default defineConfig({
         ]},
         { label: 'Products and platforms', autogenerate: { directory: 'products' }},
       ],
-      customCss: ['./src/styles/custom.css'],
+      customCss: ['./src/styles/custom.css', './src/styles/ui.css'],
       components: {
         Footer: './src/components/DocsFooter.astro',
       },
