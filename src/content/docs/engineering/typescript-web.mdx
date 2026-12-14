@@ -1,0 +1,95 @@
+---
+title: TypeScript web engineering
+description: Shared practices for Next.js, Astro, React, and Vite applications.
+---
+
+# TypeScript web engineering
+
+These practices apply to the TypeScript web projects in Strix, Hugged, and ImRabo. Each repository's lockfile and `package.json` remain authoritative for exact versions and commands.
+
+## Toolchain
+
+- Declare the supported Node.js range and package manager in `package.json`.
+- Keep the package manager version aligned with CI and local development.
+- Use the committed lockfile and deterministic installs in CI.
+- Keep browser-only code out of server-rendered modules. Access `window`, `document`, local storage, and browser APIs only in client-side execution paths.
+- Treat framework upgrades as coordinated changes to runtime, build configuration, linting, type checks, tests, and deployment.
+
+## Feature-oriented structure
+
+Prefer colocated feature modules over a large global components/services directory:
+
+```text
+src/
+  app/                 # Next.js routes/layouts or route entrypoints
+  features/
+    <feature>/
+      pages/
+      components/
+      schemas/
+      types/
+      hooks/
+      services/
+      index.ts
+  components/
+    ui/                # shared design-system primitives
+    layout/            # shared application layout
+  lib/
+    api/
+    auth/
+    config/
+    utils/
+```
+
+Use `app/` for Next.js App Router route composition and route handlers. Do not duplicate route files inside a feature's `pages/` if the framework requires routes in `app/`; the route should compose the feature page. Astro should keep page routes in `src/pages` and use components/content collections for reusable presentation. Vite applications should keep their actual router entrypoints in the configured application structure.
+
+## UI and components
+
+- Reuse the repository's established component system. Where shadcn/ui is adopted, prefer its accessible primitives and project wrappers over custom one-off controls.
+- Use shared components for repeated behavior, not merely visual similarity.
+- Keep components focused. Extract complex data fetching and business logic from presentation.
+- Respect semantic HTML and accessible labels, keyboard navigation, focus states, and contrast.
+- Avoid nested interactive elements (for example, a button inside another button or an anchor inside a button).
+- Use responsive layouts intentionally; validate narrow mobile, tablet, and desktop widths.
+- Keep design tokens centralised. Do not introduce arbitrary colors, spacing, or radii when a project token exists.
+
+## Forms and validation
+
+- Define a runtime schema at the input boundary (Zod where the project uses it).
+- Infer TypeScript types from schemas when practical to avoid drift.
+- Keep client validation for usability and repeat validation on the server for trust.
+- Normalize and validate user input before persistence or external calls.
+- Model loading, success, empty, validation-error, and server-error states explicitly.
+- Prevent duplicate submissions for non-idempotent actions.
+
+## Data fetching and state
+
+- Separate server state from local UI state. Use the project-standard server-state layer (for example TanStack Query) for remote cache and lifecycle management when present.
+- Avoid global stores for state that belongs to one component or one feature.
+- Keep API clients centralized; set base URLs, timeouts, auth headers, serialization, and error mapping in one place.
+- Do not trust client-provided prices, roles, permissions, payment states, or ownership.
+- Use pagination/filter/sort parameters with explicit contracts. Prefer server-side pagination for large collections.
+- Make cache invalidation and optimistic updates explicit and reversible.
+
+## Next.js specifics
+
+- Use Server Components by default when using the App Router; add `"use client"` only where browser interaction or client state is required.
+- Keep secrets and privileged SDKs in server-only modules. Never prefix secrets with `NEXT_PUBLIC_`.
+- Validate route-handler input and authenticate/authorize on the server.
+- Do not assume a module runs in the browser during build or prerendering.
+- Use the framework's image, metadata, route, and caching conventions where appropriate.
+- Test production build, not only the development server.
+
+## Astro and static sites
+
+- Keep content separate from presentation and validate content collections where configured.
+- Generate canonical URLs, sitemap, and robots directives intentionally.
+- Never expose private connector manifests, instructions, credentials, or account-specific configuration in static public pages.
+- Verify links and generated routes after build; a route existing in source does not prove it is reachable in deployment.
+
+## Error handling and observability
+
+- Map internal errors to stable, user-safe messages.
+- Preserve diagnostic context in structured logs without tokens, passwords, personal records, or payment secrets.
+- Include correlation/request IDs where the backend supports them.
+- Do not silently swallow rejected promises or failed network requests.
