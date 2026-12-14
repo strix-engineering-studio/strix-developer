@@ -1,0 +1,108 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import { getCollection } from 'astro:content';
+
+const locale = Astro.currentLocale ?? 'en';
+const isDefault = locale === 'en';
+const localizedPrefix = isDefault ? '' : `/${locale}`;
+const labels = {
+  en: { back: 'Back to top', helpful: 'Was this doc helpful?', yes: 'Yes', no: 'No', contribute: 'Improve this page', prompt: 'See something that is wrong or unclear?', github: 'Make a contribution', community: 'Community', contact: 'Contact', status: 'Status and changelog', legal: 'Engineering documentation for Strix Engineering Studio.' },
+  es: { back: 'Volver arriba', helpful: '¿Te resultó útil este documento?', yes: 'Sí', no: 'No', contribute: 'Mejora esta página', prompt: '¿Encontraste algo incorrecto o poco claro?', github: 'Contribuir', community: 'Comunidad', contact: 'Contacto', status: 'Estado y cambios', legal: 'Documentación de ingeniería de Strix Engineering Studio.' },
+  ja: { back: 'ページの先頭へ', helpful: 'このドキュメントは役に立ちましたか？', yes: 'はい', no: 'いいえ', contribute: 'このページを改善', prompt: '間違いや不明点を見つけましたか？', github: '改善に参加', community: 'コミュニティ', contact: 'お問い合わせ', status: 'ステータスと変更履歴', legal: 'Strix Engineering Studio のエンジニアリングドキュメント。' },
+  'pt-br': { back: 'Voltar ao topo', helpful: 'Este documento foi útil?', yes: 'Sim', no: 'Não', contribute: 'Melhore esta página', prompt: 'Encontrou algo incorreto ou pouco claro?', github: 'Contribuir', community: 'Comunidade', contact: 'Contato', status: 'Status e alterações', legal: 'Documentação de engenharia da Strix Engineering Studio.' },
+  'zh-cn': { back: '返回顶部', helpful: '本文档是否有帮助？', yes: '是', no: '否', contribute: '改进此页面', prompt: '发现错误或不清楚的内容？', github: '参与贡献', community: '社区', contact: '联系', status: '状态与更新日志', legal: 'Strix Engineering Studio 工程文档。' },
+  ru: { back: 'Наверх', helpful: 'Был ли этот документ полезен?', yes: 'Да', no: 'Нет', contribute: 'Улучшить страницу', prompt: 'Нашли ошибку или неясное место?', github: 'Внести вклад', community: 'Сообщество', contact: 'Контакты', status: 'Статус и журнал изменений', legal: 'Инженерная документация Strix Engineering Studio.' },
+  fr: { back: 'Retour en haut', helpful: 'Cette documentation vous a-t-elle aidé ?', yes: 'Oui', no: 'Non', contribute: 'Améliorer cette page', prompt: 'Vous avez repéré une erreur ou un passage peu clair ?', github: 'Contribuer', community: 'Communauté', contact: 'Contact', status: 'Statut et modifications', legal: 'Documentation technique de Strix Engineering Studio.' },
+  ko: { back: '맨 위로', helpful: '이 문서가 도움이 되었나요?', yes: '예', no: '아니요', contribute: '이 페이지 개선', prompt: '잘못되었거나 불명확한 내용을 찾으셨나요?', github: '기여하기', community: '커뮤니티', contact: '문의', status: '상태 및 변경 기록', legal: 'Strix Engineering Studio 엔지니어링 문서.' },
+  de: { back: 'Nach oben', helpful: 'War dieses Dokument hilfreich?', yes: 'Ja', no: 'Nein', contribute: 'Diese Seite verbessern', prompt: 'Etwas Falsches oder Unklares gefunden?', github: 'Beitrag leisten', community: 'Community', contact: 'Kontakt', status: 'Status und Änderungsprotokoll', legal: 'Engineering-Dokumentation von Strix Engineering Studio.' },
+};
+const t = labels[locale] ?? labels.en;
+const currentPath = Astro.url.pathname;
+const basePath = currentPath.replace(/^\/(es|ja|pt-br|zh-cn|ru|fr|ko|de)(\/|$)/, '/');
+const languageTargets = [
+  ['English', 'en', basePath],
+  ['Español', 'es', '/es' + basePath],
+  ['日本語', 'ja', '/ja' + basePath],
+  ['Português do Brasil', 'pt-br', '/pt-br' + basePath],
+  ['简体中文', 'zh-cn', '/zh-cn' + basePath],
+  ['Русский', 'ru', '/ru' + basePath],
+  ['Français', 'fr', '/fr' + basePath],
+  ['한국어', 'ko', '/ko' + basePath],
+  ['Deutsch', 'de', '/de' + basePath],
+];
+let vote = 'none';
+---
+<footer class="docs-footer">
+  <div class="back-top"><a href="#top">{t.back} ↑</a></div>
+  <div class="docs-footer-grid">
+    <section class="feedback-card" aria-labelledby="feedback-heading">
+      <h2 id="feedback-heading">{t.helpful}</h2>
+      <div class="feedback-actions">
+        <button type="button" data-vote="yes">{t.yes}</button>
+        <button type="button" data-vote="no">{t.no}</button>
+      </div>
+      <p class="feedback-result" aria-live="polite"></p>
+    </section>
+    <section class="contribute-card">
+      <h2>{t.contribute}</h2>
+      <p>{t.prompt}</p>
+      <a class="secondary-link" href={`https://github.com/strix-engineering-studio/strix-developer/edit/main/src/content/docs/${localizedPrefix}`}>{t.github} <Icon name="external" /></a>
+    </section>
+    <section class="support-card">
+      <h2>{t.community}</h2>
+      <ul>
+        <li><a href="https://github.com/strix-engineering-studio">{t.community}</a></li>
+        <li><a href="mailto:social@strix.website">{t.contact}</a></li>
+        <li><a href="https://github.com/strix-engineering-studio/strix-developer/commits/main">{t.status}</a></li>
+      </ul>
+    </section>
+  </div>
+  <div class="docs-footer-bottom">
+    <span>© {new Date().getFullYear()} Strix Engineering Studio</span>
+    <span>{t.legal}</span>
+    <nav aria-label="Language selector" class="footer-languages">
+      {languageTargets.map(([name, code, href]) => <a href={href} lang={code} aria-current={locale === code ? 'page' : undefined}>{name}</a>)}
+    </nav>
+  </div>
+</footer>
+<script>
+  const feedbackRoot = document.querySelector('.docs-footer');
+  feedbackRoot?.querySelectorAll<HTMLButtonElement>('[data-vote]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const result = feedbackRoot.querySelector<HTMLElement>('.feedback-result');
+      const value = button.dataset.vote;
+      if (result) result.textContent = value === 'yes'
+        ? 'Thank you for your feedback.'
+        : 'Thank you. Please use “Make a contribution” to suggest a correction.';
+      feedbackRoot.querySelectorAll('[data-vote]').forEach((item) => {
+        item.setAttribute('aria-pressed', String(item === button));
+      });
+    });
+  });
+</script>
+<style>
+  .docs-footer { margin: 3rem auto 0; max-width: 76rem; border-top: 1px solid var(--sl-color-hairline); color: var(--sl-color-text); }
+  .back-top { display: flex; justify-content: flex-end; padding: 1rem 0; font-size: .875rem; }
+  .docs-footer-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border: 1px solid var(--sl-color-hairline); border-radius: .5rem; overflow: hidden; }
+  .docs-footer-grid section { padding: 1.25rem; min-width: 0; }
+  .docs-footer-grid section + section { border-inline-start: 1px solid var(--sl-color-hairline); }
+  .docs-footer h2 { font-size: .95rem; font-weight: 650; margin: 0 0 .65rem; }
+  .docs-footer p, .docs-footer li { font-size: .875rem; color: var(--sl-color-gray-3); }
+  .docs-footer ul { list-style: none; margin: 0; padding: 0; }
+  .docs-footer li + li { margin-top: .4rem; }
+  .feedback-actions { display: flex; gap: .5rem; }
+  .feedback-actions button, .secondary-link { display: inline-flex; min-height: 2.5rem; align-items: center; justify-content: center; border: 1px solid var(--sl-color-hairline); background: var(--sl-color-bg); color: var(--sl-color-text); border-radius: .4rem; padding: .4rem .8rem; font-size: .875rem; }
+  .feedback-actions button:hover, .secondary-link:hover { border-color: var(--sl-color-accent); text-decoration: none; }
+  .feedback-actions button[aria-pressed="true"] { border-color: var(--sl-color-accent); background: var(--sl-color-accent-low); }
+  .feedback-result { min-height: 1.3rem; margin: .6rem 0 0; }
+  .secondary-link { gap: .4rem; }
+  .docs-footer-bottom { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; padding: 1.25rem 0; font-size: .8rem; color: var(--sl-color-gray-3); }
+  .footer-languages { display: flex; flex-wrap: wrap; gap: .35rem .8rem; margin-inline-start: auto; }
+  .footer-languages a { min-height: 2rem; display: inline-flex; align-items: center; }
+  @media (max-width: 767px) {
+    .docs-footer-grid { grid-template-columns: 1fr; }
+    .docs-footer-grid section + section { border-inline-start: 0; border-top: 1px solid var(--sl-color-hairline); }
+    .docs-footer-bottom { align-items: flex-start; flex-direction: column; }
+    .footer-languages { margin-inline-start: 0; }
+  }
+</style>
