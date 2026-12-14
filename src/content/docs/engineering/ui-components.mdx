@@ -1,0 +1,78 @@
+---
+title: UI components and design system
+description: shadcn/ui conventions, reusable components, layout patterns, and accessibility requirements for Strix web projects.
+---
+
+# UI components and design system
+
+Strix web applications use **shadcn/ui as the default component foundation** wherever React is supported. Components are source-owned, committed to the product repository, and customized through semantic design tokens.
+
+This documentation site uses Astro + Starlight rather than React. Its own reusable documentation components live in `src/components/ui/` and follow shadcn conventions. They are Astro components for this documentation runtime, not a replacement for official React shadcn/ui.
+
+## React project setup
+
+```bash
+npx shadcn@latest init
+npx shadcn@latest add accordion alert alert-dialog avatar badge breadcrumb button calendar card checkbox collapsible command dialog dropdown-menu form input label menubar navigation-menu pagination popover progress radio-group scroll-area select separator sheet skeleton slider sonner switch table tabs textarea toast toggle toggle-group tooltip
+```
+
+Install only primitives used by the feature. Prefer the official shadcn CLI and preserve the generated component source for review.
+
+## Component catalog
+
+| Group | Components |
+| --- | --- |
+| Actions | Button, Toggle, Toggle Group |
+| Feedback | Alert, Alert Dialog, Sonner, Progress, Skeleton |
+| Data display | Avatar, Badge, Card, Table |
+| Navigation | Breadcrumb, Menubar, Navigation Menu, Pagination |
+| Forms | Checkbox, Form, Input, Label, Radio Group, Select, Slider, Switch, Textarea |
+| Overlays | Dialog, Dropdown Menu, Popover, Sheet, Tooltip |
+| Structure | Accordion, Collapsible, Scroll Area, Separator, Tabs |
+
+## Layout standard
+
+- Application shell: responsive sidebar, header, main content, optional contextual panel.
+- Page header: breadcrumb, title, description, primary action.
+- Data pages: filter toolbar, table, pagination, loading, empty, and error states.
+- Forms: label, helper text, control, and field-level error.
+- Dialogs and sheets: title, description, body, cancel/confirm actions, and managed focus.
+- Mobile: collapse navigation into a Sheet, stack actions, and keep tables horizontally scrollable.
+
+## Astro documentation components
+
+```astro
+---
+import { Alert, Badge, Button, Callout, Card, Field, Input, Separator } from '../../../components/ui';
+---
+
+<Callout tone="info" title="Runtime boundary">
+  Use the React shadcn implementation in React applications. This Astro layer is only for this documentation site.
+</Callout>
+<Badge variant="secondary">Documented pattern</Badge>
+<Card>
+  <h3>Example card</h3>
+  <p>Compose documentation with shared primitives.</p>
+  <Button href="/products/" variant="outline">Browse products</Button>
+</Card>
+<Field for="email" label="Email" description="Use a work email address." required>
+  <Input id="email" name="email" type="email" autocomplete="email" required />
+</Field>
+<Separator />
+<Alert title="Accessibility">Interactive controls require keyboard and focus support.</Alert>
+```
+
+## Design tokens and accessibility
+
+Use semantic tokens for background, foreground, card, primary, secondary, muted, accent, destructive, border, input, and ring. In this docs site those tokens map to Starlight theme variables in `src/styles/ui.css`. In React products, define matching tokens in the Tailwind/global stylesheet.
+
+Use semantic HTML, keyboard interaction, visible focus, accessible labels, error descriptions, correct contrast, touch-sized controls, and reduced-motion support. Do not nest buttons, links, or other interactive elements.
+
+## Review checklist
+
+- [ ] Reuse a shadcn component where available.
+- [ ] Use the correct primitive (button vs link, menu vs select).
+- [ ] Validate keyboard access, focus, labels, error, loading, and disabled states.
+- [ ] Verify light and dark themes.
+- [ ] Verify mobile, tablet, and desktop layouts.
+- [ ] Add interaction tests for complex components.
