@@ -1,0 +1,98 @@
+---
+title: Backend services and APIs
+description: Practices for FastAPI, NestJS, Firebase Functions, and service integrations.
+---
+
+# Backend services and APIs
+
+Strix-related systems include FastAPI, NestJS, Firebase Cloud Functions, and Firebase-native client/backend workflows. They share boundary and security principles, but their framework conventions remain distinct.
+
+## Service boundaries
+
+- Keep transport handlers/controllers thin: parse, authenticate, authorize, validate, delegate, and map the result.
+- Place business rules in domain services/use-cases, not route handlers or UI components.
+- Keep provider SDKs behind adapters when doing so meaningfully isolates provider behavior.
+- Define explicit request, response, event, and error contracts.
+- Avoid leaking database documents or provider SDK response objects directly as public API contracts.
+- Version public contracts when a breaking change cannot be made compatibly.
+- Make external operations time-bounded and handle timeouts, retries, and partial failure deliberately.
+
+## FastAPI / Python
+
+The ImRabo backend currently documents Python 3.13, FastAPI, Uvicorn, Poetry, asynchronous PyMongo, Pydantic settings, Loguru, and optional Sentry integration.
+
+Recommended practices:
+
+- Use Pydantic models for request, response, and settings validation.
+- Use async route/service/database operations consistently; avoid blocking calls on the event loop.
+- Keep configuration in typed settings; validate required variables at startup.
+- Use dependency injection for database/session and service lifetimes.
+- Separate routers, schemas, services, persistence adapters, and configuration by domain.
+- Use Ruff for lint/format, mypy (or the repo's chosen type checker) for static checks, pytest for tests, and Bandit/dependency audit where configured.
+- Use Poetry and the committed lockfile where the repository uses Poetry. Do not replace it with pip-only setup instructions.
+
+Typical local setup documented by the backend:
+
+```bash
+python -m pip install poetry
+poetry install
+cp .env.example .env
+poetry run uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+The exact variables and test commands must be read from the target repository's current README and configuration.
+
+## NestJS / TypeScript
+
+Use Nest modules to define bounded capabilities. Keep controllers responsible for HTTP concerns and services responsible for application behavior. Use DTO validation at request boundaries, explicit dependency injection, and provider interfaces where a provider may change.
+
+- Document module ownership and provider dependencies.
+- Use guards for authentication/authorization and pipes/validation for request input.
+- Keep configuration typed and fail fast when required environment variables are missing.
+- Use the project's chosen logger and error-monitoring integration consistently.
+- Test services and controllers with isolated providers; add e2e tests for important API journeys.
+- Generate and maintain OpenAPI documentation when the service exposes a public or cross-team API.
+
+## Firebase Cloud Functions
+
+Hugged's Cloud Functions repository uses Firebase Functions Gen 2, TypeScript, Firebase Admin, FCM, structured logging, validation, and separate Firebase projects for development, staging, and production.
+
+- Keep exported function entrypoints small; put shared behavior in services.
+- Validate callable/HTTP/event input before acting.
+- Enforce authentication and authorization for privileged operations. A random URL is not an access-control policy.
+- Use Firebase Functions parameters or Secret Manager for secrets.
+- Use idempotency keys or provider event IDs for payment/webhook and retryable event handling.
+- Handle duplicate, delayed, out-of-order, and failed event delivery.
+- Keep function resource configuration, regions, timeouts, and retry policy explicit.
+- Do not log complete device tokens, credentials, payment payloads, or personal data.
+- Use the Emulator Suite and test project configuration before deployment.
+
+## Firebase data and payments
+
+For payment flows, treat the payment provider as the source of payment authorization/capture evidence and the backend as the authority for fulfilment. Never fulfil solely because a client reports success.
+
+- Create orders server-side using trusted product prices.
+- Verify signatures and webhook authenticity.
+- Make webhook processing idempotent and safe under retries.
+- Persist payment state transitions using a constrained state model.
+- Separate payment verification from fulfilment and ensure both can be retried safely.
+- Record provider event identifiers and minimal audit metadata.
+- Never store card data or log secrets.
+- Test successful, failed, duplicate, delayed, refunded, and mismatched-amount paths.
+
+For Hugged purchase flows, the cross-product contract documented in the engineering notes uses numeric `priceRupees` values and payment states `created`, `authorized`, `captured`, `failed`, and `refunded`. Confirm the current source repository contract before changing it.
+
+## Database and migrations
+
+- Treat migration scripts as production code.
+- Provide plan/dry-run, apply, verify, and rollback-plan capabilities where appropriate.
+- Make migrations deterministic, resumable, and safe to re-run.
+- Use additive/backward-compatible changes first: deploy readers/writers that tolerate both shapes, backfill, then remove old fields in a later release.
+- Record affected collections/tables, expected counts, indexes, downtime, and recovery plan.
+- Never deploy a migration to production based only on a local success message; verify the target project and environment before apply.
+- Keep Firestore indexes and rules in version control. A template or deny-all rule must be clearly marked and never mistaken for production rules.
+- Treat production data as sensitive; use synthetic fixtures for local tests.
+
+## API contract
+
+Every endpoint/function should document method/trigger, authentication, authorization, input schema, output schema, errors, idempotency/retry behavior, rate/size limits, side effects, and examples. Include a versioned OpenAPI or equivalent contract where practical.
