@@ -1,28 +1,43 @@
 ---
 title: Documentação para desenvolvedores da Strix
-description: Guia de engenharia, desenvolvimento e operações da Strix Engineering Studio.
+description: Guias técnicos e padrões de engenharia dos sistemas Strix.
+template: splash
+hero:
+  title: Construa com clareza.
+  tagline: Documentação de engenharia para os sistemas que projetamos, integramos e operamos.
+  actions:
+    - text: Explorar documentação
+      link: /pt-br/getting-started/onboarding/
+      icon: right-arrow
+      variant: primary
+    - text: Ver repositórios
+      link: /pt-br/products/
+      variant: minimal
 ---
 
-# Documentação para desenvolvedores da Strix
+import { Card, CardGrid } from '@astrojs/starlight/components';
 
-Uma referência técnica compartilhada para projetar, construir, integrar, testar e manter os sistemas da Strix Engineering Studio.
+## Toda a documentação
 
-## Explorar a documentação
+<CardGrid>
+  <Card title="Primeiros passos" icon="rocket">Onboarding, configuração do ambiente e fluxo de desenvolvimento. [Começar →](/pt-br/getting-started/onboarding/)</Card>
+  <Card title="Engenharia" icon="setting">Arquitetura, TypeScript, backend, Flutter, IA e segurança. [Explorar →](/pt-br/engineering/architecture/)</Card>
+  <Card title="Testes e qualidade" icon="check-circle">Testes unitários, integração, contratos e ponta a ponta. [Estratégia de testes →](/pt-br/engineering/testing/)</Card>
+  <Card title="Build e release" icon="workflow">CI/CD, branches, deploy e validação de releases. [Explorar CI/CD →](/pt-br/operations/ci-cd/)</Card>
+  <Card title="Dados e infraestrutura" icon="database">Firebase, Firestore, migrações, validação e recuperação. [Operações de dados →](/pt-br/operations/firebase-and-data-operations/)</Card>
+  <Card title="Sistemas de IA" icon="brain">Provedores de modelos, MCP, conectores e execução segura de ferramentas. [Engenharia de IA →](/pt-br/engineering/ai-and-integrations/)</Card>
+  <Card title="Produtos e plataformas" icon="apps">Referências técnicas de Hugged, ImRabo e Strix. [Ver repositórios →](/pt-br/products/)</Card>
+  <Card title="Solução de problemas" icon="alert-circle">Diagnóstico, incidentes e recuperação operacional. [Abrir guia →](/pt-br/operations/troubleshooting/)</Card>
+</CardGrid>
 
-- **Primeiros passos:** integração de desenvolvedores e configuração local.
-- **Engenharia:** arquitetura, padrões de repositório, TypeScript, backend, Flutter, IA, segurança e testes.
-- **Operações:** CI/CD, Firebase, migrações, implantação e solução de problemas.
-- **Produtos e plataformas:** referências técnicas do Hugged, ImRabo e Strix.
+## Famílias de produtos
 
-## Princípios de engenharia
+<CardGrid>
+  <Card title="Hugged" icon="device-mobile">Flutter, BLoC, Firebase, Cloud Functions e pagamentos. [Repositórios →](/pt-br/products/)</Card>
+  <Card title="ImRabo" icon="brain">Serviços de IA, desktop e web, CLI, SDKs e conectores. [Repositórios →](/pt-br/products/)</Card>
+  <Card title="Strix Engineering Studio" icon="code">Produtos web, serviços NestJS e padrões de engenharia. [Repositórios →](/pt-br/products/)</Card>
+</CardGrid>
 
-1. Priorizar correção e contratos explícitos.
-2. Separar responsabilidades de domínio, apresentação, persistência e infraestrutura.
-3. Adotar segurança por padrão e privilégio mínimo.
-4. Testar primeiro os fluxos de maior risco.
-5. Garantir entregas reproduzíveis com CI e revisão.
-6. Documentar a verificação e a recuperação de mudanças em produção.
+## Acordo de engenharia
 
-Consulte o [índice de produtos e plataformas](/pt-br/products/).
-
-> Alguns artigos técnicos ainda estão disponíveis somente em inglês. A seleção de um idioma não significa que artigos não traduzidos tenham sido localizados.
+Consulte os padrões compartilhados e depois o README, os manifestos e os workflows do repositório responsável. As configurações do projeto definem as versões e os comandos exatos.
