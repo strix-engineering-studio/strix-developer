@@ -7,7 +7,7 @@ export default defineConfig({
     starlight({
       title: 'Strix Developer Documentation',
       description: 'Technical documentation, engineering standards, and platform guides for Strix Engineering Studio.',
-      defaultLocale: 'en',
+      defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },
         es: { label: 'Español', lang: 'es' },
