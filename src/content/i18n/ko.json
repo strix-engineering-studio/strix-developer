@@ -1,0 +1,21 @@
+{
+  "search.label": "문서 검색",
+  "search.reset": "검색 지우기",
+  "search.submit": "검색 제출",
+  "search.cancel": "취소",
+  "search.devWarning": "검색은 게시된 사이트에서만 사용할 수 있습니다.",
+  "tableOfContents.onThisPage": "이 페이지의 내용",
+  "expressiveCode.copyButtonCopied": "복사됨",
+  "expressiveCode.copyButtonTooltip": "클립보드에 복사",
+  "page.editLink": "이 페이지 편집",
+  "page.lastUpdated": "최종 업데이트",
+  "page.previousLink": "이전",
+  "page.nextLink": "다음",
+  "page.title": "Strix 개발자 문서",
+  "sidebar.start": "시작하기",
+  "themeSelect.dark": "다크",
+  "themeSelect.light": "라이트",
+  "themeSelect.auto": "자동",
+  "localeSelect.label": "언어",
+  "skipLink.label": "본문으로 건너뛰기"
+}
